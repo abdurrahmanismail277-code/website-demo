@@ -25,10 +25,28 @@
 <link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Newsreader:ital,wght@1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Keep the intro over the document from its first paint, before style.css loads. */
+#intro{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;padding:clamp(24px,8vw,112px);background:#0a0a0a;color:#f3f2ef;opacity:1;visibility:visible;transition:opacity .8s ease,visibility 0s linear .8s}
+#intro.intro-fade{opacity:0;visibility:hidden;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#intro{transition:opacity .8s ease,visibility 0s linear .8s}}
+</style>
 <link rel="stylesheet" href="style.css">
 <script src="main.js" defer></script>
 </head>
 <body>
+<div id="intro" aria-label="Personal introduction">
+ <button class="intro-skip" id="intro-skip" type="button">Skip</button>
+ <div class="intro-terminal" aria-label="Introduction to Akinjobi Abdurrahman">
+  <div class="intro-row intro-command"><span class="intro-prompt">$</span><span class="intro-typed" data-text="whoami"></span></div>
+  <div class="intro-row intro-output">Akinjobi Abdurrahman</div>
+  <div class="intro-row intro-command"><span class="intro-prompt">$</span><span class="intro-typed" data-text="echo $ALIAS"></span></div>
+  <div class="intro-row intro-output">Abu Huzaifah</div>
+  <div class="intro-row intro-command"><span class="intro-prompt">$</span><span class="intro-typed" data-text="cat role.txt"></span></div>
+  <div class="intro-row intro-output intro-role">Mechanical Engineering Student<br>Researcher &middot; Engines &middot; Design<span class="intro-cursor" aria-hidden="true"></span></div>
+ </div>
+</div>
+<noscript><style>#intro{display:none!important}</style><p class="intro-noscript-fallback">Akinjobi Abdurrahman, Abu Huzaifah, Mechanical Engineering Student, Researcher, Engines, Design</p></noscript>
 <aside class="announcement" id="announcement" role="region" aria-label="Announcements">
  <div class="announcement-track" aria-label="Now booking new website projects. Websites built to bring you more customers. Fast, mobile-friendly and affordable. Message me on WhatsApp to get started.">
   <div class="announcement-group">
@@ -47,12 +65,6 @@
  <a class="announcement-whatsapp-static" href="https://wa.me/2348082062525?text=Hi%2C%20I%27d%20like%20to%20get%20started%20on%20a%20website." target="_blank" rel="noopener noreferrer" aria-label="Message me on WhatsApp to get started">↗</a>
  <button class="announcement-close" id="announcement-close" type="button" aria-label="Close announcements">×</button>
 </aside>
-<div class="intro-loader" id="intro-loader" role="status" aria-label="Loading portfolio">
- <div class="intro-top"><span>ITQAN.CODES</span><span class="intro-counter" id="intro-counter" aria-live="off">00%</span></div>
- <button class="intro-skip" id="intro-skip" type="button" aria-label="Skip intro">SKIP ↗</button>
- <div class="intro-center"><div class="intro-word" aria-label="ITQAN"><span class="intro-letter" data-at="8">I</span><span class="intro-letter" data-at="22">T</span><span class="intro-letter" data-at="36">Q</span><span class="intro-letter" data-at="50">A</span><span class="intro-letter" data-at="64">N</span><span class="intro-letter intro-dot" data-at="78">.</span></div><p class="intro-tagline">WEB DESIGN / DEVELOPMENT</p></div>
- <div class="intro-bottom"><div class="intro-track" aria-hidden="true"><div class="intro-fill" id="intro-fill"></div></div><div class="intro-bottom-row"><span>ITQAN CODES</span><span>PORTFOLIO / 2026</span></div></div>
-</div>
 <div id="prog"></div>
 <header><div class="pill">
  <a href="#home" class="logo" aria-label="itqan.codes, home">itqan<span class="logo-dot">.</span><span class="logo-domain">codes</span></a>
@@ -332,27 +344,6 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{const target=$(a.g
 const words=['websites','online stores','digital experiences'];let wi=0;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{const el=$('#rot');if(el){wi=(wi+1)%words.length;el.textContent=words[wi]}},2600);
 $('#yr').textContent=new Date().getFullYear();
 </script>
-<script>
-(()=>{
- const loader=document.getElementById('intro-loader');
- if(!loader)return;
- const counter=document.getElementById('intro-counter'),fill=document.getElementById('intro-fill');
- const letters=[...loader.querySelectorAll('.intro-letter')],started=performance.now(),minimum=started+1800;
- let loaded=document.readyState==='complete',ended=false,progress=0;
- addEventListener('load',()=>{loaded=true;finishWhenReady()},{once:true});
- function close(){if(ended)return;ended=true;loader.classList.add('is-done');setTimeout(()=>loader.remove(),800)}
- function reveal(value){letters.forEach(letter=>{if(value>=Number(letter.dataset.at)&&!letter.classList.contains('revealed'))letter.classList.add('revealed')})}
- function paint(value){progress=value;counter.textContent=String(Math.floor(value)).padStart(2,'0')+'%';fill.style.width=value+'%';reveal(value)}
- function finishWhenReady(){if(loaded&&performance.now()>=minimum&&progress>=92)animateFinish()}
- let finishing=false;
- function animateFinish(){if(finishing||ended)return;finishing=true;const from=progress,start=performance.now(),duration=450;function frame(now){const t=Math.min(1,(now-start)/duration);paint(from+(100-from)*(1-Math.pow(1-t,3)));if(t<1)requestAnimationFrame(frame);else{paint(100);setTimeout(close,180)}}requestAnimationFrame(frame)}
- function tick(now){if(ended||finishing)return;const t=Math.min(1,(now-started)/2900);const eased=1-Math.pow(1-t,3);paint(Math.min(92,eased*92));if(t<1)requestAnimationFrame(tick);else finishWhenReady()}
- document.getElementById('intro-skip').addEventListener('click',()=>{paint(100);close()});
- requestAnimationFrame(tick);
- const waitForGate=()=>{if(ended||finishing)return;if(loaded&&performance.now()>=minimum&&progress>=92){animateFinish();return}setTimeout(waitForGate,50)};
- setTimeout(waitForGate,50);
-})();
-</script>
 <script src="https://assets.calendly.com/assets/external/widget.js" defer></script>
 <script src="https://web3forms.com/client/script.js" async defer></script>
 <script>
@@ -401,6 +392,50 @@ $('#yr').textContent=new Date().getFullYear();
  });
 })();
 </script>
+<script>
+(()=>{
+ const intro=document.getElementById('intro');
+  if(!intro)return;
+  const commands=[...intro.querySelectorAll('.intro-typed')],outputs=[...intro.querySelectorAll('.intro-output')],skipButton=document.getElementById('intro-skip');
+  if(commands.length!==3||outputs.length!==3||!skipButton)return;
+  let seen=false;
+  try{seen=sessionStorage.getItem('itqan-intro-seen')==='1'}catch{}
+  const forced=new URLSearchParams(location.search).get('intro')==='1';
+  if(seen&&!forced){intro.remove();return}
+  intro.classList.add('intro-running');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timer,failSafe,finished=false;
+  const clearTimers=()=>{clearTimeout(timer);clearTimeout(failSafe)};
+  function dismiss(markSeen=true,immediate=false){
+   if(finished)return;finished=true;clearTimers();
+   if(markSeen){try{sessionStorage.setItem('itqan-intro-seen','1')}catch{}}
+   removeEventListener('keydown',onKey);intro.removeEventListener('click',onTap);
+   if(immediate){intro.remove();return}
+   intro.classList.add('intro-fade');
+   setTimeout(()=>intro.remove(),800);
+  }
+  function onKey(){dismiss(true)}
+  function onTap(event){if(event.target!==skipButton)dismiss(true)}
+  skipButton.addEventListener('click',()=>dismiss(true),{once:true});
+  intro.addEventListener('click',onTap);addEventListener('keydown',onKey,{once:true});
+  failSafe=setTimeout(()=>dismiss(false,true),8000);
+  function showAll(){commands.forEach(node=>node.textContent=node.dataset.text);outputs.forEach(node=>node.classList.add('intro-visible'))}
+  if(reduced){showAll();timer=setTimeout(()=>dismiss(true),1500);return}
+  const sequence=[['command',0],['output',0],['command',1],['output',1],['command',2],['output',2]];
+  let step=0;
+  function next(){
+   if(finished)return;
+   if(step===sequence.length){timer=setTimeout(()=>dismiss(true),800);return}
+   const [kind,index]=sequence[step++];
+   if(kind==='output'){outputs[index].classList.add('intro-visible');timer=setTimeout(next,110);return}
+   const node=commands[index],text=node.dataset.text;let position=0;
+   const type=()=>{if(finished)return;node.textContent=text.slice(0,++position);if(position<text.length)timer=setTimeout(type,28);else timer=setTimeout(next,120)};
+   type();
+  }
+  next();
+})();
+</script>
+
 </body>
 </html>
 
