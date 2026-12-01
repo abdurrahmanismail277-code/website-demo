@@ -1,6 +1,6 @@
 # Itqan Codes Portfolio
 
-A responsive portfolio site for Akinjobi Abdurrahman Olanrewaju, freelance web developer. The site uses plain HTML, CSS, and JavaScript; it does not need a build step or package installation.
+A responsive portfolio site for Itqan Codes, freelance web design studio. The site uses plain HTML, CSS, and JavaScript; it does not need a build step or package installation.
 
 ## Files
 
