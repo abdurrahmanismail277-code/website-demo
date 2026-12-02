@@ -25,37 +25,42 @@
 <link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Newsreader:ital,wght@1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-/* Critical overlay styles precede style.css so the first painted page is the intro. */
-#intro{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;padding:24px clamp(24px,3.5vw,48px);box-sizing:border-box;background:#000;color:#f3f2ef;opacity:1;visibility:visible;transition:opacity .8s ease,visibility 0s linear .8s;animation:intro-failsafe 0s linear 10s forwards}
-#intro.intro-fade{opacity:0;visibility:hidden;pointer-events:none;animation:none}
-.no-intro #intro{display:none}
-.intro-skip{position:absolute;top:24px;right:clamp(24px,3.5vw,48px);padding:9px 14px;border:1px solid #343434;border-radius:3px;background:transparent;color:#c2c2c2;font:400 .75rem 'JetBrains Mono',ui-monospace,monospace;cursor:pointer}.intro-skip:hover,.intro-skip:focus-visible{border-color:#6fbf9a;color:#fff}.intro-terminal{width:min(100%,740px);margin:0 auto;transform:translateY(8vh);font:400 clamp(.9rem,3vw,1.12rem)/1.9 'JetBrains Mono','IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:-.025em}
-.intro-row{min-height:1.9em;white-space:pre-wrap}.intro-prompt{margin-right:.8em;color:#6fbf9a}.intro-typed{color:#f3f2ef}.intro-output{padding-left:1.85em;color:#9299a2;opacity:0;transition:opacity .18s ease}.intro-output.intro-visible{opacity:1}.intro-role{display:inline-block;margin-top:.12em;font-size:1.08em;line-height:1.65;color:#e5e5e5}
-.intro-final-prompt{opacity:0;transition:opacity .18s ease}.intro-final-prompt.intro-visible{opacity:1}
-.intro-cursor{display:inline-block;width:.62em;height:1.15em;margin-left:.12em;vertical-align:-.18em;background:#6fbf9a;animation:intro-cursor-blink 1s steps(2,start) infinite}@keyframes intro-cursor-blink{to{visibility:hidden}}
-@keyframes intro-failsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
-@media(max-width:560px){#intro{padding:24px}.intro-terminal{font-size:clamp(.78rem,3.5vw,.96rem)}.intro-output{padding-left:1.5em}}
-@media(prefers-reduced-motion:reduce){.intro-output{transition:none}.intro-cursor{animation:none}}
-</style>
-<script>(()=>{try{if(new URLSearchParams(location.search).get('intro')!=='1'&&sessionStorage.getItem('introSeen'))document.documentElement.classList.add('no-intro')}catch{}})();</script>
 <link rel="stylesheet" href="style.css">
 <script src="main.js" defer></script>
 </head>
 <body>
-<div id="intro" aria-label="Personal introduction">
- <button class="intro-skip" id="intro-skip" type="button">Skip</button>
- <div class="intro-terminal" aria-label="Introduction to Akinjobi Abdurrahman">
-  <div class="intro-row intro-command"><span class="intro-prompt">$</span><span class="intro-typed" data-text="whoami"></span></div>
-  <div class="intro-row intro-output">Akinjobi Abdurrahman</div>
-  <div class="intro-row intro-command"><span class="intro-prompt">$</span><span class="intro-typed" data-text="echo $ALIAS"></span></div>
-  <div class="intro-row intro-output">Abu Huzaifah</div>
-  <div class="intro-row intro-command"><span class="intro-prompt">$</span><span class="intro-typed" data-text="cat role.txt"></span></div>
-  <div class="intro-row intro-output">Mechanical Engineering Student<br><span class="intro-role">Researcher &middot; Engines &middot; Design</span></div>
-  <div class="intro-row intro-final-prompt"><span class="intro-prompt">$</span><span class="intro-cursor" aria-hidden="true"></span></div>
- </div>
-</div>
+<style>
+#intro{position:fixed;inset:0;z-index:99999;background:#0a0a0a;display:flex;align-items:center;padding:0 48px;box-sizing:border-box;font:400 17px/1.9 'JetBrains Mono',ui-monospace,Consolas,monospace;color:#f3f2ef;transition:opacity .8s;animation:ifs 0s linear 10s forwards}
+#intro.off{opacity:0;pointer-events:none}
+#intro .p{color:#6fbf9a;margin-right:.8em}
+#intro .o{color:#9299a2;padding-left:1.8em;white-space:pre-line}
+#intro .c{display:inline-block;width:.6em;height:1.1em;background:#6fbf9a;vertical-align:-.15em;animation:ib 1s steps(2,start) infinite}
+@keyframes ib{to{visibility:hidden}}
+@keyframes ifs{to{visibility:hidden;opacity:0;pointer-events:none}}
+</style>
+<div id="intro"><div id="it"></div></div>
 <noscript><style>#intro{display:none}</style></noscript>
+<script>
+(function(){
+var el=document.getElementById('intro'),box=document.getElementById('it'),done=false;
+try{if(sessionStorage.getItem('terminalIntro')&&location.search.indexOf('intro=1')<0){el.remove();return}}catch(e){}
+var rows=[['whoami','Akinjobi Abdurrahman'],['echo $ALIAS','Abu Huzaifah'],['cat role.txt','Mechanical Engineering Student\nResearcher · Engines · Design']];
+function end(){if(done)return;done=true;try{sessionStorage.setItem('terminalIntro','1')}catch(e){}el.classList.add('off');setTimeout(function(){el.remove()},900)}
+el.onclick=end;document.addEventListener('keydown',end);setTimeout(end,9000);
+function row(i){
+ if(done)return;
+ if(i>=rows.length){var l=document.createElement('div');l.innerHTML='<span class="p">$</span><span class="c"></span>';box.appendChild(l);setTimeout(end,1200);return}
+ var d=document.createElement('div'),s=document.createElement('span'),k=0,t=rows[i][0];
+ d.innerHTML='<span class="p">$</span>';d.appendChild(s);box.appendChild(d);
+ (function type(){
+  if(done)return;
+  if(k<t.length){s.textContent+=t.charAt(k++);setTimeout(type,70)}
+  else{var o=document.createElement('div');o.className='o';o.textContent=rows[i][1];box.appendChild(o);setTimeout(function(){row(i+1)},350)}
+ })();
+}
+row(0);
+})();
+</script>
 <aside class="announcement" id="announcement" role="region" aria-label="Announcements">
  <div class="announcement-track" aria-label="Now booking new website projects. Websites built to bring you more customers. Fast, mobile-friendly and affordable. Message me on WhatsApp to get started.">
   <div class="announcement-group">
