@@ -122,15 +122,6 @@ header{position:fixed;top:calc(var(--announce-h) + 12px);left:12px;right:12px;z-
 .mr:nth-child(even) .trk{animation-direction:reverse}.mr:hover .trk{animation-play-state:paused}
 .it{display:flex;gap:12px;align-items:center;font:500 1.05rem Inter;text-transform:uppercase;white-space:nowrap}.tool-icon{width:30px;height:30px;display:grid;place-items:center;flex:none}.tool-icon svg{display:block;width:30px;height:30px}
 @keyframes mq{to{transform:translateX(-50%)}}
-#intro{display:flex;align-items:center;padding:clamp(24px,8vw,112px)}
-#intro.intro-fade{opacity:0;visibility:hidden;pointer-events:none}
-.intro-terminal{width:min(100%,740px);margin:0 auto;font:400 clamp(.9rem,3vw,1.12rem)/1.9 'JetBrains Mono',ui-monospace,monospace;letter-spacing:-.025em}
-.intro-row{min-height:1.9em;white-space:pre-wrap}.intro-prompt{margin-right:.8em;color:#ff5a1f}.intro-typed{color:#f3f2ef}.intro-output{padding-left:1.85em;color:#9299a2;opacity:0;transition:opacity .18s ease}.intro-output.intro-visible{opacity:1}.intro-role{margin-top:.12em;font-size:clamp(1.02rem,3.5vw,1.32rem);line-height:1.65;color:#fff}
-.intro-cursor{display:inline-block;width:.62em;height:1.15em;margin-left:.12em;vertical-align:-.18em;background:#ff5a1f;animation:intro-cursor-blink 1s steps(2,start) infinite}@keyframes intro-cursor-blink{to{visibility:hidden}}
-.intro-skip{position:absolute;top:clamp(16px,4vw,34px);right:clamp(18px,5vw,54px);border:1px solid #343434;border-radius:3px;background:transparent;color:#c2c2c2;font:400 .75rem 'JetBrains Mono',ui-monospace,monospace;padding:9px 14px;cursor:pointer}.intro-skip:hover,.intro-skip:focus-visible{border-color:#ff5a1f;color:#fff}
-.intro-noscript-fallback{position:fixed;left:12px;bottom:12px;z-index:1;padding:8px 10px;background:#0a0a0a;color:#9299a2;font:400 .72rem/1.5 'JetBrains Mono',ui-monospace,monospace}
-@media(max-width:560px){#intro{padding:24px}.intro-terminal{font-size:clamp(.78rem,3.5vw,.96rem)}.intro-output{padding-left:1.5em}}
-@media(prefers-reduced-motion:reduce){.intro-output{transition:none}.intro-cursor{animation:none}}
 /* projects */
 .fl{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;position:relative}
 .fl button{min-height:44px;padding:11px 22px;border:1px solid var(--fg);border-radius:3px;background:none;color:var(--fg);font:400 .78rem var(--mo);letter-spacing:.12em;cursor:pointer}
