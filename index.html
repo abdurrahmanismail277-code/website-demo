@@ -30,21 +30,26 @@
 </head>
 <body>
 <style>
-#intro{position:fixed;inset:0;z-index:99999;background:#0a0a0a;display:flex;flex-direction:column;justify-content:center;padding:0 48px 12vh;box-sizing:border-box;font:400 16px/1.9 'JetBrains Mono',ui-monospace,Consolas,monospace;color:#f3f2ef;transition:opacity .8s;animation:ifs 0s linear 12s forwards}
+#intro{position:fixed;top:0;left:0;width:100%;height:100vh;height:100dvh;z-index:99999;background:#0a0a0a;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:24px 32px;padding-bottom:max(24px,env(safe-area-inset-bottom));font:400 clamp(15px,1.5vw,19px)/2 'JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,monospace;color:#f3f2ef;transition:opacity .8s ease;animation:ifs 0s linear 12s forwards}
+#intro #it{width:100%;max-width:640px;margin-top:-6vh}
 #intro.off{opacity:0;pointer-events:none}
 #intro .p{color:#6fbf9a;margin-right:.8em}
-#intro .o{color:#9299a2;padding-left:1.8em;min-height:1.9em}
+#intro .o{color:#8f9399;padding-left:1.8em;min-height:2em}
 #intro .c{display:inline-block;width:.6em;height:1.1em;margin-left:1px;background:#f3f2ef;vertical-align:-.15em;animation:ib 1s steps(2,start) infinite}
+html.il,html.il body{overflow:hidden}
 @keyframes ib{to{visibility:hidden}}
 @keyframes ifs{to{visibility:hidden;opacity:0;pointer-events:none}}
+@media(prefers-reduced-motion:reduce){#intro{transition:none}#intro .c{animation:none}}
 </style>
-<div id="intro"><div id="it"></div></div>
+<div id="intro" aria-label="Introduction"><div id="it"></div></div>
 <noscript><style>#intro{display:none}</style></noscript>
 <script>
 (function(){
-var el=document.getElementById('intro'),box=document.getElementById('it'),done=false;
-try{if(sessionStorage.getItem('terminalIntro')&&location.search.indexOf('intro=1')<0){el.remove();return}}catch(e){}
-var rows=[['whoami','Akinjobi Abdurrahman'],['echo $ALIAS','Abu Huzaifah'],['echo $ROLE','Mechanical Engineering Student']];
+var el=document.getElementById('intro'),box=document.getElementById('it'),root=document.documentElement,done=false;
+root.classList.add('il');window.scrollTo(0,0);
+function end(){if(done)return;done=true;root.classList.remove('il');el.classList.add('off');setTimeout(function(){el.remove()},900)}
+el.addEventListener('click',end);document.addEventListener('keydown',end);setTimeout(end,12000);
+var rows=[['whois','Akinjobi Abdurrahman'],['echo $KNOWN_AS','Abu Huzaifah'],['echo $FIELD','Mechanical Engineering Student']];
 var cur=document.createElement('span');cur.className='c';
 var cmds=[],outs=[];
 rows.forEach(function(r){
@@ -52,8 +57,8 @@ rows.forEach(function(r){
  var s=document.createElement('span');d.appendChild(s);box.appendChild(d);cmds.push(s);
  var o=document.createElement('div');o.className='o';box.appendChild(o);outs.push(o);
 });
-function end(){if(done)return;done=true;try{sessionStorage.setItem('terminalIntro','1')}catch(e){}el.classList.add('off');setTimeout(function(){el.remove()},900)}
-el.onclick=end;document.addEventListener('keydown',end);setTimeout(end,12000);
+var last=document.createElement('div');last.innerHTML='<span class="p">$</span>';
+var fin=document.createElement('span');last.appendChild(fin);box.appendChild(last);
 function type(node,text,speed,cb){
  var t=document.createTextNode('');node.appendChild(t);node.appendChild(cur);var k=0;
  (function step(){
@@ -63,17 +68,18 @@ function type(node,text,speed,cb){
 }
 function go(i){
  if(done)return;
- if(i>=rows.length){setTimeout(end,1500);return}
- type(cmds[i],rows[i][0],70,function(){
+ if(i>=rows.length){fin.appendChild(cur);setTimeout(end,1800);return}
+ type(cmds[i],rows[i][0],80,function(){
   setTimeout(function(){
-   type(outs[i],rows[i][1],45,function(){setTimeout(function(){go(i+1)},300)});
+   type(outs[i],rows[i][1],50,function(){setTimeout(function(){go(i+1)},350)});
   },250);
  });
 }
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){
  rows.forEach(function(r,i){cmds[i].textContent=r[0];outs[i].textContent=r[1]});
- setTimeout(end,1500);
-}else go(0);})();
+ fin.appendChild(cur);setTimeout(end,1500);
+}else go(0);
+})();
 </script>
 <aside class="announcement" id="announcement" role="region" aria-label="Announcements">
  <div class="announcement-track" aria-label="Now booking new website projects. Websites built to bring you more customers. Fast, mobile-friendly and affordable. Message me on WhatsApp to get started.">
@@ -171,15 +177,7 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){
   </div>
 </div></section>
 
-<section id="testimonials"><div class="ghost" aria-hidden="true">Reviews</div><div class="wrap">
- <span class="mono" style="position:relative">Testimonials</span><h2 style="margin-top:10px">Kind words from <em>clients</em>.</h2>
- <div class="tc-track" id="tc-track" aria-label="Client testimonials">
-  <figure class="tc rv"><span class="tc-quote" aria-hidden="true">“</span><blockquote>This is actually nice. My main concern was having a website that would make my business <mark>look more serious</mark>, and I'm happy with what I got. The whole process went well and the website came out just how I wanted it. Thank you for the good work.</blockquote><figcaption><span class="tc-avatar has-photo"><img src="mr-abdullah.jpg" alt="Mr. Abdullah" width="48" height="48" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="photo-fallback" hidden aria-hidden="true">A</span></span><span class="tc-person"><span class="tc-name">Mr. Abdullah</span><span class="tc-source">Client · WhatsApp message</span></span></figcaption></figure>
-  <figure class="tc rv"><span class="tc-quote" aria-hidden="true">“</span><blockquote>I just checked the website and I'm <mark>really impressed</mark>. Everything looks good and it's easy to use, even on my phone. He was also patient with me when I wanted some things changed. Really appreciate the work.</blockquote><figcaption><span class="tc-avatar" aria-hidden="true">A</span><span class="tc-person"><span class="tc-name">Arresalah Institute</span><span class="tc-source">Client · WhatsApp message</span></span></figcaption></figure>
-  <figure class="tc rv"><span class="tc-quote" aria-hidden="true">“</span><blockquote>Honestly, I really like how the website came out. I wasn't even expecting it to look this good 😂. He <mark>understood what I wanted</mark> and did a good job with it. I'm happy I worked with him.</blockquote><figcaption><img class="tc-client-logo" src="bismak-logo.svg" alt="Bismak logo"><span class="tc-person"><span class="tc-name">Bismak</span><span class="tc-source">Client · WhatsApp message</span></span></figcaption></figure>
- </div>
- <div class="tc-bottom"><p>Real feedback from clients, sent by message after launch.</p><a class="btn pri" href="#contact">Get a website like theirs ↗</a><div class="tc-controls" aria-label="Testimonial carousel controls"><button class="tc-arrow" id="tc-prev" type="button" aria-label="Previous testimonial">←</button><button class="tc-arrow" id="tc-next" type="button" aria-label="Next testimonial">→</button></div></div>
-</div></section>
+
 
 
 
@@ -364,9 +362,6 @@ chatToggle.addEventListener('click',()=>setChatOpen(!chatIsOpen));chatClose.addE
 chatGreetingClose.addEventListener('click',()=>{hideChatGreeting();chatToggle.focus()});
 addEventListener('keydown',event=>{if(event.key==='Escape'&&chatIsOpen)setChatOpen(false)});
 setTimeout(showChatGreeting,4000);
-const testimonialTrack=$('#tc-track');
-function scrollTestimonial(direction){const card=testimonialTrack.querySelector('.tc');if(!card)return;const gap=parseFloat(getComputedStyle(testimonialTrack).gap)||0;testimonialTrack.scrollBy({left:direction*(card.getBoundingClientRect().width+gap),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
-$('#tc-prev').addEventListener('click',()=>scrollTestimonial(-1));$('#tc-next').addEventListener('click',()=>scrollTestimonial(1));
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{const target=$(a.getAttribute('href'));if(target){$$('.dnav a,.dnav .hire,#ov a').forEach(link=>link.classList.toggle('on',link.getAttribute('href')===a.getAttribute('href')))}}));
 // Keep content animation moving on every load, including the rotating service label.
 const words=['websites','online stores','digital experiences'];let wi=0;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{const el=$('#rot');if(el){wi=(wi+1)%words.length;el.textContent=words[wi]}},2600);
