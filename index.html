@@ -30,11 +30,11 @@
 </head>
 <body>
 <style>
-#intro{position:fixed;inset:0;z-index:99999;background:#0a0a0a;display:flex;align-items:center;padding:0 48px;box-sizing:border-box;font:400 17px/1.9 'JetBrains Mono',ui-monospace,Consolas,monospace;color:#f3f2ef;transition:opacity .8s;animation:ifs 0s linear 10s forwards}
+#intro{position:fixed;inset:0;z-index:99999;background:#0a0a0a;display:flex;flex-direction:column;justify-content:center;padding:0 48px 12vh;box-sizing:border-box;font:400 16px/1.9 'JetBrains Mono',ui-monospace,Consolas,monospace;color:#f3f2ef;transition:opacity .8s;animation:ifs 0s linear 12s forwards}
 #intro.off{opacity:0;pointer-events:none}
 #intro .p{color:#6fbf9a;margin-right:.8em}
-#intro .o{color:#9299a2;padding-left:1.8em;white-space:pre-line}
-#intro .c{display:inline-block;width:.6em;height:1.1em;background:#6fbf9a;vertical-align:-.15em;animation:ib 1s steps(2,start) infinite}
+#intro .o{color:#9299a2;padding-left:1.8em;min-height:1.9em}
+#intro .c{display:inline-block;width:.6em;height:1.1em;margin-left:1px;background:#f3f2ef;vertical-align:-.15em;animation:ib 1s steps(2,start) infinite}
 @keyframes ib{to{visibility:hidden}}
 @keyframes ifs{to{visibility:hidden;opacity:0;pointer-events:none}}
 </style>
@@ -44,22 +44,36 @@
 (function(){
 var el=document.getElementById('intro'),box=document.getElementById('it'),done=false;
 try{if(sessionStorage.getItem('terminalIntro')&&location.search.indexOf('intro=1')<0){el.remove();return}}catch(e){}
-var rows=[['whoami','Akinjobi Abdurrahman'],['echo $ALIAS','Abu Huzaifah'],['cat role.txt','Mechanical Engineering Student\nResearcher · Engines · Design']];
+var rows=[['whoami','Akinjobi Abdurrahman'],['echo $ALIAS','Abu Huzaifah'],['echo $ROLE','Mechanical Engineering Student']];
+var cur=document.createElement('span');cur.className='c';
+var cmds=[],outs=[];
+rows.forEach(function(r){
+ var d=document.createElement('div');d.innerHTML='<span class="p">$</span>';
+ var s=document.createElement('span');d.appendChild(s);box.appendChild(d);cmds.push(s);
+ var o=document.createElement('div');o.className='o';box.appendChild(o);outs.push(o);
+});
 function end(){if(done)return;done=true;try{sessionStorage.setItem('terminalIntro','1')}catch(e){}el.classList.add('off');setTimeout(function(){el.remove()},900)}
-el.onclick=end;document.addEventListener('keydown',end);setTimeout(end,9000);
-function row(i){
- if(done)return;
- if(i>=rows.length){var l=document.createElement('div');l.innerHTML='<span class="p">$</span><span class="c"></span>';box.appendChild(l);setTimeout(end,1200);return}
- var d=document.createElement('div'),s=document.createElement('span'),k=0,t=rows[i][0];
- d.innerHTML='<span class="p">$</span>';d.appendChild(s);box.appendChild(d);
- (function type(){
+el.onclick=end;document.addEventListener('keydown',end);setTimeout(end,12000);
+function type(node,text,speed,cb){
+ var t=document.createTextNode('');node.appendChild(t);node.appendChild(cur);var k=0;
+ (function step(){
   if(done)return;
-  if(k<t.length){s.textContent+=t.charAt(k++);setTimeout(type,70)}
-  else{var o=document.createElement('div');o.className='o';o.textContent=rows[i][1];box.appendChild(o);setTimeout(function(){row(i+1)},350)}
+  if(k<text.length){t.data+=text.charAt(k++);setTimeout(step,speed)}else cb();
  })();
 }
-row(0);
-})();
+function go(i){
+ if(done)return;
+ if(i>=rows.length){setTimeout(end,1500);return}
+ type(cmds[i],rows[i][0],70,function(){
+  setTimeout(function(){
+   type(outs[i],rows[i][1],45,function(){setTimeout(function(){go(i+1)},300)});
+  },250);
+ });
+}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+ rows.forEach(function(r,i){cmds[i].textContent=r[0];outs[i].textContent=r[1]});
+ setTimeout(end,1500);
+}else go(0);})();
 </script>
 <aside class="announcement" id="announcement" role="region" aria-label="Announcements">
  <div class="announcement-track" aria-label="Now booking new website projects. Websites built to bring you more customers. Fast, mobile-friendly and affordable. Message me on WhatsApp to get started.">
@@ -406,62 +420,7 @@ $('#yr').textContent=new Date().getFullYear();
  });
 })();
 </script>
-<script>
-(()=>{
- const intro=document.getElementById('intro');
- if(!intro||document.documentElement.classList.contains('no-intro'))return;
- const typed=[...document.querySelectorAll('.intro-typed')];
- const outputs=[...document.querySelectorAll('.intro-output')];
- const skipButton=document.getElementById('intro-skip');
- const finalPrompt=intro.querySelector('.intro-final-prompt');
- if(!typed.length||typed.length!==outputs.length)return;
- let timer=0,failSafe=0,finished=false;
- const markSeen=()=>{try{sessionStorage.setItem('introSeen','1')}catch{}};
- function finish(skipped=false){
-  if(finished)return;
-  finished=true;clearTimeout(timer);clearTimeout(failSafe);
-  removeEventListener('keydown',onKey);intro.removeEventListener('click',onTap);skipButton?.removeEventListener('click',onSkip);
-  if(skipped){markSeen();intro.remove();return}
-  intro.classList.add('intro-fade');
-  timer=setTimeout(()=>{markSeen();intro.remove()},900);
- }
- function onKey(){finish(true)}
- function onTap(event){if(event.target!==skipButton)finish(true)}
- function onSkip(){finish(true)}
- intro.addEventListener('click',onTap);skipButton?.addEventListener('click',onSkip);addEventListener('keydown',onKey);
- failSafe=setTimeout(()=>finish(),9000);
- const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(reduced){
-  typed.forEach(span=>{span.textContent=span.dataset.text||''});
-  outputs.forEach(row=>row.classList.add('intro-visible'));
-  finalPrompt?.classList.add('intro-visible');
-  timer=setTimeout(()=>finish(),1500);
-  return;
- }
- let index=0;
- function typeNext(){
-  if(finished)return;
-  const span=typed[index],row=outputs[index],text=span.dataset.text||'';
-  let position=0;
-  function typeCharacter(){
-   if(finished)return;
-   span.textContent=text.slice(0,++position);
-   if(position<text.length){timer=setTimeout(typeCharacter,70);return}
-   timer=setTimeout(()=>{
-    if(finished)return;
-    row.classList.add('intro-visible');index++;
-    if(index<typed.length)timer=setTimeout(typeNext,350);
-    else{
-     finalPrompt?.classList.add('intro-visible');
-     timer=setTimeout(()=>finish(),1200);
-    }
-   },250);
-  }
-  typeCharacter();
- }
- typeNext();
-})();
-</script>
+
 
 </body>
 </html>
