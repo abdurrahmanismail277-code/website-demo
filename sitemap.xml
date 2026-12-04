@@ -11,5 +11,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url><loc>https://abdurrahman-itqan.vercel.app/ai-projects.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://abdurrahman-itqan.vercel.app/ai-project-customer-support-agent.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://abdurrahman-itqan.vercel.app/ai-project-whatsapp-ai-automation.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://abdurrahman-itqan.vercel.app/ai-project-ai-email-assistant.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://abdurrahman-itqan.vercel.app/ai-project-ai-voice-calling-agent.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://abdurrahman-itqan.vercel.app/ai-project-ai-learning-management-assistant.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://abdurrahman-itqan.vercel.app/ai-project-ai-quiz-examination-generator.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://abdurrahman-itqan.vercel.app/ai-project-ai-knowledge-assistant.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
 
