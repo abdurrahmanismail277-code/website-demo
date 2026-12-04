@@ -26,7 +26,35 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Newsreader:ital,wght@1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+.demo-trigger{min-height:44px;padding:10px 17px;font-size:.88rem}
+.demo-modal{position:fixed;inset:0;z-index:100001;display:grid;place-items:center;padding:24px;background:rgba(10,10,10,.68);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s ease}
+.demo-modal[hidden]{display:none}.demo-modal.is-open{opacity:1;visibility:visible}
+.demo-card{position:relative;width:min(560px,92vw,100%);overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 24px 80px rgba(0,0,0,.34);transform:scale(.96) translateY(8px);transition:transform .28s ease}.demo-modal.is-open .demo-card{transform:scale(1) translateY(0)}
+.demo-head{padding:22px 64px 17px 22px}.demo-kicker{display:block;margin-bottom:7px;color:var(--acc);font:500 .68rem/1.4 var(--mo);letter-spacing:.12em}.demo-caption{color:var(--mute);font-size:.86rem;line-height:1.5}
+.demo-close{position:absolute;z-index:4;top:12px;right:12px;display:grid;width:44px;height:44px;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--fg);cursor:pointer}.demo-close:hover{border-color:var(--acc);color:var(--acc)}.demo-close svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.demo-stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#111;touch-action:manipulation}.demo-video{display:block;width:100%;height:100%;object-fit:cover}.demo-unmute{position:absolute;z-index:2;top:12px;left:12px;min-height:38px;padding:8px 13px;border:1px solid rgba(255,255,255,.22);border-radius:99px;background:rgba(15,15,15,.8);color:#fff;font:500 .72rem var(--mo);cursor:pointer;backdrop-filter:blur(8px)}.demo-unmute:hover{border-color:var(--acc)}
+.demo-controls{position:absolute;inset:auto 0 0;display:flex;align-items:center;gap:10px;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.86));opacity:1;transition:opacity .22s}.demo-stage.controls-idle:not(:hover):not(:focus-within) .demo-controls{opacity:0;pointer-events:none}.demo-control{display:grid;flex:none;width:40px;height:40px;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}.demo-control:hover{background:var(--acc)}.demo-control svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.demo-play-icon,.demo-pause-icon{fill:currentColor;stroke:none}.demo-time{flex:none;color:#fff;font:400 .65rem var(--mo);font-variant-numeric:tabular-nums}.demo-seek{height:24px;min-width:30px;flex:1;accent-color:var(--acc);cursor:pointer}
+.demo-big-play{position:absolute;top:50%;left:50%;display:grid;width:68px;height:68px;place-items:center;border:0;border-radius:50%;background:var(--acc);color:#fff;box-shadow:0 8px 32px rgba(0,0,0,.32);transform:translate(-50%,-50%);cursor:pointer;transition:opacity .2s,transform .2s}.demo-big-play:hover{transform:translate(-50%,-50%) scale(1.06)}.demo-big-play svg{width:26px;height:26px;fill:currentColor}.demo-stage.is-playing .demo-big-play{opacity:0;pointer-events:none}
+html.demo-locked,html.demo-locked body{overflow:hidden}
+@media(max-width:520px){.demo-modal{padding:16px}.demo-head{padding:19px 56px 14px 17px}.demo-caption{font-size:.78rem}.demo-controls{gap:6px;padding:28px 8px 7px}.demo-control{width:42px;height:42px}.demo-time{font-size:.58rem}.demo-unmute{top:8px;left:8px;min-height:36px;font-size:.65rem}}
+@media(prefers-reduced-motion:reduce){.demo-modal,.demo-card,.demo-controls,.demo-big-play{transition:none}}
+</style>
 <script src="main.js" defer></script>
+<style>
+.totop{position:fixed;right:24px;bottom:35vh;width:60px;height:60px;padding:0;border:1px solid rgba(0,0,0,.08);border-radius:50%;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;z-index:9999;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s}
+.totop.show{opacity:1;visibility:visible;transform:none}
+.totop:hover{transform:translateY(-2px)}
+.totop:active{transform:scale(.95)}
+.totop:focus-visible{outline:2px solid #f97316;outline-offset:3px}
+.totop .ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none}
+.totop circle{fill:none;stroke-width:4}
+.totop .track{stroke:#e5e5e5}
+.totop .prog{stroke:#f97316;stroke-linecap:round}
+.totop .arrow{position:absolute;top:50%;left:50%;width:26px;height:26px;transform:translate(-50%,-50%);fill:none;stroke:#111;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+@media(max-width:600px){.totop{width:52px;height:52px;right:16px}}
+@media(prefers-reduced-motion:reduce){.totop{transition:none}}
+</style>
 </head>
 <body>
 <style>
@@ -102,7 +130,7 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){
 <div id="prog"></div>
 <header><div class="pill">
  <a href="#home" class="logo" aria-label="itqan.codes, home">itqan<span class="logo-dot">.</span><span class="logo-domain">codes</span></a>
- <nav class="dnav" aria-label="Main"><a href="#home" class="on">Home</a><a href="#projects">Projects</a><a href="about.html">About</a><a href="choose-web-developer-in-nigeria.html">Insights</a><a href="#contact">Contact</a><a class="hire" href="#contact">Hire me</a></nav>
+ <nav class="dnav" aria-label="Main"><a href="#home" class="on">Home</a><a href="#projects">Projects</a><a href="about.html">About</a><a href="choose-web-developer-in-nigeria.html">Insights</a><a href="#contact" data-open-contact>Contact</a><a class="hire" href="#contact" data-open-contact>Let's talk</a></nav>
  <div class="right"><button class="circ" id="theme" aria-label="Toggle theme">◐</button><button class="circ" id="burger" aria-label="Open menu" aria-expanded="false">☰</button></div>
 </div></header>
 <div id="ov" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true" tabindex="-1">
@@ -112,11 +140,11 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){
    <a href="#home" class="ov-link on" aria-current="page"><span class="ov-marker" aria-hidden="true"></span><span class="ov-num">01</span><span>Home</span></a>
    <a href="#projects" class="ov-link"><span class="ov-marker" aria-hidden="true"></span><span class="ov-num">02</span><span>Projects</span></a>
    <a href="about.html" class="ov-link"><span class="ov-marker" aria-hidden="true"></span><span class="ov-num">03</span><span>About</span></a>
-   <a href="#contact" class="ov-link"><span class="ov-marker" aria-hidden="true"></span><span class="ov-num">04</span><span>Contact</span></a>
+   <a href="#contact" class="ov-link" data-open-contact><span class="ov-marker" aria-hidden="true"></span><span class="ov-num">04</span><span>Contact</span></a>
    <a href="choose-web-developer-in-nigeria.html" class="ov-link"><span class="ov-marker" aria-hidden="true"></span><span class="ov-num">05</span><span>Insights</span></a>
   </nav>
   <aside class="ov-info" aria-label="Contact information">
-   <span class="ov-kicker">Let's talk</span>
+   <a class="ov-kicker" href="#contact" data-open-contact>Let's talk</a>
    <a href="mailto:itqancodes@gmail.com">itqancodes@gmail.com</a>
    <a href="https://wa.me/2348082062525">+234 808 206 2525</a>
    <button class="ov-book-link calendly-booking" type="button" aria-label="Book a free 15-minute call (opens scheduling window)">Book a free 15-minute call</button>
@@ -137,7 +165,7 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){
    <span class="mono">Itqan codes</span>
    <h1 id="h1" class="rv" style="margin-top:14px">Websites built to bring you <em class="hero-emphasis">more customers</em> and less stress.</h1>
    <p class="lead">Itqan Codes is a freelance web design studio from Nigeria. We create thoughtful, fast, and distinctive <span class="rot" id="rot">websites</span> for people and brands ready to move forward.</p>
-   <div class="cta"><a class="btn pri" href="#projects">Explore my work</a><button class="btn calendly-outline calendly-booking" type="button" aria-label="Book a free 15-minute call (opens scheduling window)"><svg class="calendar-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg>Book a free 15-minute call</button></div>
+   <div class="cta"><a class="btn pri" href="#projects">Explore my work</a><button class="btn calendly-outline calendly-booking" type="button" aria-label="Book a free 15-minute call (opens scheduling window)"><svg class="calendar-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg>Book a free 15-minute call</button><button class="btn demo-trigger" id="demo-trigger" type="button" onclick="window.openAIDemo(this)">Watch demo</button></div>
    <a class="hero-resume" href="resume.html">Download resume ↓</a>
    <div class="hero-code" aria-label="A small JavaScript code sample">
     <div class="hero-code-top"><i class="hero-code-dot"></i><i class="hero-code-dot"></i><i class="hero-code-dot"></i><span class="hero-code-file">itqan.js</span></div>
@@ -206,8 +234,8 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){
 </div>
 <div class="wrap ct">
  <div><h2>Let's <em>talk.</em></h2><p>Have a project in mind? Send me a direct message below.</p>
-  <div class="stk"><button class="btn pri calendly-booking" type="button" aria-label="Book a free 15-minute call (opens scheduling window)"><svg class="calendar-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg>Book a free 15-minute call</button><a class="btn" href="https://wa.me/2348082062525" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#25d366"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.08 0C5.5 0 .14 5.35.14 11.93c0 2.1.55 4.14 1.6 5.95L0 24l6.28-1.65a11.9 11.9 0 0 0 5.8 1.48h.01c6.57 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.19-3.5-8.42ZM12.08 21.8a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 1 1 8.37 4.62Zm5.42-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.8-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.5 1.7.64.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg> WhatsApp</a>
-  <a class="btn" href="mailto:itqancodes@gmail.com"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v.4l10 6.25L22 6.4V6a2 2 0 0 0-2-2ZM2 8.76V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8.76l-9.47 5.92a1 1 0 0 1-1.06 0L2 8.76Z"/></svg>itqancodes@gmail.com</a>
+  <div class="stk"><button class="btn pri calendly-booking" type="button" data-open-contact="true" aria-label="Book a free 15-minute call (opens scheduling window)"><svg class="calendar-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg>Book a free 15-minute call</button><a class="btn" href="https://wa.me/2348082062525" data-open-contact="true" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#25d366"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.08 0C5.5 0 .14 5.35.14 11.93c0 2.1.55 4.14 1.6 5.95L0 24l6.28-1.65a11.9 11.9 0 0 0 5.8 1.48h.01c6.57 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.19-3.5-8.42ZM12.08 21.8a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 1 1 8.37 4.62Zm5.42-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.8-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.5 1.7.64.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg> WhatsApp</a>
+  <a class="btn" href="mailto:itqancodes@gmail.com" data-open-contact="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v.4l10 6.25L22 6.4V6a2 2 0 0 0-2-2ZM2 8.76V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8.76l-9.47 5.92a1 1 0 0 1-1.06 0L2 8.76Z"/></svg>itqancodes@gmail.com</a>
   <button class="btn" id="copy" type="button">Copy email</button></div><p class="booking-note">Replies within 24 hours. No obligation.</p></div>
  <form id="form" novalidate>
   <input type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" style="display:none">
@@ -265,18 +293,35 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){
  </div>
 </footer>
 
-<div class="fab"><button class="circ" id="top" aria-label="Back to top">↑</button></div>
-<div class="chat-widget" id="chat-widget">
- <div class="chat-greeting" id="chat-greeting" role="status" aria-hidden="true"><p>Hi, I'm Abdurrahman. Have a project in mind? Let's talk.</p><button class="chat-greeting-close" id="chat-greeting-close" type="button" aria-label="Close greeting">×</button></div>
- <section class="chat-panel" id="chat-panel" role="dialog" aria-label="Contact Abdurrahman" aria-modal="false" aria-hidden="true">
-  <header class="chat-header"><span class="chat-avatar" aria-hidden="true">A</span><div class="chat-identity"><strong>Abdurrahman</strong><span>Web Designer &amp; Developer</span></div><button class="chat-close" id="chat-close" type="button" aria-label="Close contact options">×</button></header>
-  <div class="chat-body"><p class="chat-subtitle">Choose how you'd like to connect.</p><nav class="chat-replies" aria-label="Contact options">
-   <a class="chat-quick primary" href="https://wa.me/2348082062525?text=Hi%20Abdurrahman%2C%20I%20would%20like%20to%20discuss%20a%20website%20project." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp: Chat with me. Fastest way to get a quote."><span class="chat-link-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.08 0C5.5 0 .14 5.35.14 11.93c0 2.1.55 4.14 1.6 5.95L0 24l6.28-1.65a11.9 11.9 0 0 0 5.8 1.48h.01c6.57 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.19-3.5-8.42ZM12.08 21.8a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 1 1 8.37 4.62Zm5.42-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.8-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.2.3 2.1 3.2 5.08 4.49.71.31 1.27.5 1.7.64.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg></span><span class="chat-link-copy"><strong>Chat with me</strong><small>Fastest way to get a quote</small></span><span class="chat-link-arrow" aria-hidden="true">↗</span></a>
-   <a class="chat-quick" href="https://www.behance.net/itqancodes" target="_blank" rel="noopener noreferrer" aria-label="Behance: View my projects. Case studies and design work."><span class="chat-link-icon"><svg class="behance-logo" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M16.969 16.927a2.561 2.561 0 0 0 1.901.677 2.501 2.501 0 0 0 1.531-.475c.362-.235.636-.584.779-.99h2.585a5.091 5.091 0 0 1-1.9 2.896 5.292 5.292 0 0 1-3.091.88 5.839 5.839 0 0 1-2.284-.433 4.871 4.871 0 0 1-1.723-1.211 5.657 5.657 0 0 1-1.08-1.874 7.057 7.057 0 0 1-.383-2.393c-.005-.8.129-1.595.396-2.349a5.313 5.313 0 0 1 5.088-3.604 4.87 4.87 0 0 1 2.376.563c.661.362 1.231.87 1.668 1.485a6.2 6.2 0 0 1 .943 2.133c.194.821.263 1.666.205 2.508h-7.699c-.063.79.184 1.574.688 2.187ZM6.947 4.084a8.065 8.065 0 0 1 1.928.198 4.29 4.29 0 0 1 1.49.638c.418.303.748.711.958 1.182.241.579.357 1.203.341 1.83a3.506 3.506 0 0 1-.506 1.961 3.726 3.726 0 0 1-1.503 1.287 3.588 3.588 0 0 1 2.027 1.437c.464.747.697 1.615.67 2.494a4.593 4.593 0 0 1-.423 2.032 3.945 3.945 0 0 1-1.163 1.413 5.114 5.114 0 0 1-1.683.807 7.135 7.135 0 0 1-1.928.259H0V4.084h6.947Zm-.235 12.9c.308.004.616-.029.916-.099a2.18 2.18 0 0 0 .766-.332c.228-.158.411-.371.534-.619.142-.317.208-.663.191-1.009a2.08 2.08 0 0 0-.642-1.715 2.618 2.618 0 0 0-1.696-.505h-3.54v4.279h3.471Zm13.635-5.967a2.13 2.13 0 0 0-1.654-.619 2.336 2.336 0 0 0-1.163.259 2.474 2.474 0 0 0-.738.62 2.359 2.359 0 0 0-.396.792c-.074.239-.12.485-.137.734h4.769a3.239 3.239 0 0 0-.679-1.785l-.002-.001Zm-13.813-.648a2.254 2.254 0 0 0 1.423-.433c.399-.355.607-.88.56-1.413a1.916 1.916 0 0 0-.178-.891 1.298 1.298 0 0 0-.495-.533 1.851 1.851 0 0 0-.711-.274 3.966 3.966 0 0 0-.835-.073H3.241v3.631h3.293v-.014ZM21.62 5.122h-5.976v1.527h5.976V5.122Z"/></svg></span><span class="chat-link-copy"><strong>View my projects</strong><small>Case studies and design work</small></span><span class="chat-link-arrow" aria-hidden="true">↗</span></a>
-   <a class="chat-quick" href="https://www.instagram.com/itqan.by.abdurrahman" target="_blank" rel="noopener noreferrer" aria-label="Instagram: Follow my work. Updates and behind the scenes."><span class="chat-link-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2.2A2.8 2.8 0 0 0 4.2 7v10A2.8 2.8 0 0 0 7 19.8h10a2.8 2.8 0 0 0 2.8-2.8V7A2.8 2.8 0 0 0 17 4.2H7Zm5 3.1a4.7 4.7 0 1 1 0 9.4 4.7 4.7 0 0 1 0-9.4Zm0 2.2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Zm5.1-3.4a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z"/></svg></span><span class="chat-link-copy"><strong>Follow my work</strong><small>Updates and behind the scenes</small></span><span class="chat-link-arrow" aria-hidden="true">↗</span></a>
-  </nav></div>
+<div class="demo-modal" id="demo-modal" aria-hidden="true" hidden>
+ <section class="demo-card" role="dialog" aria-modal="true" aria-label="AI automation demo" tabindex="-1">
+  <button class="demo-close" type="button" aria-label="Close video demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <header class="demo-head"><span class="demo-kicker">AI AUTOMATION DEMO</span><p class="demo-caption">See how I automate workflows with n8n, OpenAI, Google Sheets and Supabase</p></header>
+  <div class="demo-stage" id="demo-stage">
+   <video class="demo-video" id="demo-video" playsinline muted preload="metadata" poster="assets/poster.jpg" aria-label="AI automation workflow demo"><source src="assets/ai-automation.mp4" type="video/mp4"></video>
+   <button class="demo-unmute" id="demo-unmute" type="button" aria-label="Unmute video">🔇 Tap to unmute</button>
+   <button class="demo-big-play" id="demo-big-play" type="button" aria-label="Play video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8c0-.8.9-1.3 1.6-.9l11 7.2a1.1 1.1 0 0 1 0 1.8l-11 7.2c-.7.4-1.6-.1-1.6-.9z"/></svg></button>
+   <div class="demo-controls" aria-label="Video controls">
+    <button class="demo-control" id="demo-play" type="button" aria-label="Play video"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="demo-play-icon" d="M8 5v14l11-7z"/><path class="demo-pause-icon" d="M7 5h4v14H7zM15 5h4v14h-4z" style="display:none"/></svg></button>
+    <button class="demo-control" id="demo-mute" type="button" aria-label="Unmute video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="demo-sound-icon" d="M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/><path class="demo-muted-icon" d="m16 9 5 6m0-6-5 6" style="display:none"/></svg></button>
+    <span class="demo-time" id="demo-current">0:00</span><input class="demo-seek" id="demo-seek" type="range" min="0" max="1000" value="0" aria-label="Seek video"><span class="demo-time" id="demo-duration">0:00</span>
+   </div>
+  </div>
  </section>
- <button class="chat-toggle" id="chat-toggle" type="button" aria-label="Open contact options" aria-expanded="false" aria-controls="chat-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15A2.5 2.5 0 0 1 22 8v8a2.5 2.5 0 0 1-2.5 2.5h-8.2l-4.8 3v-3H4.5A2.5 2.5 0 0 1 2 16V8a2.5 2.5 0 0 1 2.5-2.5Z"/><path d="M7 10h10M7 14h7"/></svg><span class="chat-badge" id="chat-badge" aria-label="1 new message">1</span></button>
+</div>
+<button class="totop" id="toTop" type="button" aria-label="Back to top">
+ <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="46"/><circle class="prog" id="toTopProg" cx="50" cy="50" r="46"/></svg>
+ <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+<div class="chat-widget" id="chat-widget">
+  <section class="chat-panel" id="chat-panel" role="dialog" aria-label="Contact options" aria-modal="false" aria-hidden="true">
+   <header class="chat-header"><div><span class="chat-kicker">LET'S CONNECT</span><p>How can I help?</p></div><button class="chat-close" id="chat-close" type="button" aria-label="Close contact options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+   <nav class="chat-replies" aria-label="Contact options">
+    <a class="chat-quick" href="https://wa.me/2348082062525?text=Hi%20Abdurrahman%2C%20I%20would%20like%20to%20discuss%20a%20website%20project." target="_blank" rel="noopener noreferrer" aria-label="Open WhatsApp chat in a new tab"><span class="chat-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3 20l.9-4.6a8.5 8.5 0 1 1 16.6-3.7Z"/><path d="M8.5 8.2c.5 2.9 2.4 4.8 5.3 5.4l1-1.1 2 .9c-.2 1.5-1.2 2.3-2.8 2.1-3.9-.6-6.7-3.5-7.2-7.2-.2-1.4.7-2.5 2.1-2.7l.9 2z"/></svg></span><span class="chat-link-copy"><strong>WhatsApp</strong><small>Message me directly</small></span><svg class="chat-link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    <a class="chat-quick" href="mailto:itqancodes@gmail.com" aria-label="Email itqancodes@gmail.com"><span class="chat-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><span class="chat-link-copy"><strong>Email</strong><small>itqancodes@gmail.com</small></span><svg class="chat-link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    <button class="chat-quick calendly-booking" type="button" aria-label="Book a free 15-minute call"><span class="chat-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01"/></svg></span><span class="chat-link-copy"><strong>Book a call</strong><small>Choose a time that works</small></span><svg class="chat-link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+   </nav>
+  </section>
 </div>
 
 <script>
@@ -288,7 +333,8 @@ const email='itqancodes@gmail.com';
 const services=[
  ['Design',[['UI/UX','figma'],['Figma','figma'],['Wireframing','figma'],['Responsive design','figma']]],
  ['Build',[['HTML5','html5'],['CSS3','css3'],['JavaScript','javascript'],['WordPress','wordpress']]],
- ['Launch',[['SEO basics','search'],['Performance','lighthouse'],['Accessibility','w3c'],['Maintenance','wordpress']]]
+ ['Launch',[['SEO basics','search'],['Performance','lighthouse'],['Accessibility','w3c'],['Maintenance','wordpress']]],
+ ['Automation',[['Zapier','zapier'],['Make','make'],['n8n','n8n'],['AI workflows','automation']]]
 ];
 const toolkitIcons={
  figma:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f24e1e" d="M8 2h4v8H8a4 4 0 1 1 0-8"/><path fill="#ff7262" d="M12 2h4a4 4 0 1 1-4 4z"/><path fill="#a259ff" d="M8 10h4v8H8a4 4 0 1 1 0-8"/><circle cx="16" cy="14" r="4" fill="#1abcfe"/><path fill="#0acf83" d="M8 18h4v2a4 4 0 1 1-4-4z"/></svg>',
@@ -298,12 +344,27 @@ const toolkitIcons={
  wordpress:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#21759b"/><text x="4.1" y="17" fill="#fff" font-family="Georgia,serif" font-size="14" font-weight="700">W</text></svg>',
  search:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7" fill="none" stroke="#4285f4" stroke-width="3"/><path d="m16 16 5 5" stroke="#34a853" stroke-width="3" stroke-linecap="round"/><path d="M10.5 4a6.5 6.5 0 0 1 6.2 4.5" fill="none" stroke="#fbbc04" stroke-width="2"/></svg>',
  lighthouse:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f44b21" d="M9 2h6l1 4h2v2l-2 1 2 12H6L8 9 6 8V6h2z"/><path fill="#fff" d="M10 4h4v2h-4zm1 6h2v3h-2zm-1 5h4v2h-4z"/></svg>',
- w3c:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#005a9c"/><text x="2.3" y="15" fill="#fff" font-family="Arial,sans-serif" font-size="8" font-weight="700">W3C</text></svg>'
+ w3c:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#005a9c"/><text x="2.3" y="15" fill="#fff" font-family="Arial,sans-serif" font-size="8" font-weight="700">W3C</text></svg>',
+ zapier:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff4f00" d="M10.7 1h2.6v5.1l3.6-3.6 1.8 1.8-3.6 3.6h5.1v2.6h-5.1l3.6 3.6-1.8 1.8-3.6-3.6v5.1h-2.6v-5.1l-3.6 3.6-1.8-1.8 3.6-3.6H3.8V7.9h5.1L5.3 4.3l1.8-1.8 3.6 3.6z"/></svg>',
+ make:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#6d39e8" d="M2 6h6l4 6-4 6H2l4-6zm14 0h6l-4 6 4 6h-6l-4-6z"/></svg>',
+ n8n:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#ea4b71" stroke-width="2" d="M6 12h12M6 12l6-7m0 7 6 7"/><circle cx="5" cy="12" r="3" fill="#ea4b71"/><circle cx="19" cy="12" r="3" fill="#ea4b71"/><circle cx="12" cy="4" r="3" fill="#ea4b71"/><circle cx="12" cy="20" r="3" fill="#ea4b71"/></svg>',
+ automation:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e5a400" d="m13.2 1-9 12h6l-.8 10 10.4-13h-6.4z"/></svg>'
 };
 $('#mq').innerHTML=services.map(([name,items])=>`<div class="mr"><span class="lb">${name}<br>Toolkit</span><div class="trk">${[...items,...items,...items,...items].map(([label,icon])=>`<span class="it"><span class="tool-icon" aria-hidden="true">${toolkitIcons[icon]}</span>${label}</span>`).join('')}</div></div>`).join('');
 // Motion and scroll progress
-const progress=()=>{const max=document.documentElement.scrollHeight-innerHeight;$('#prog').style.width=(max>0?scrollY/max*100:0)+'%';$('#top').classList.toggle('show',scrollY>500)};
-addEventListener('scroll',progress,{passive:true});progress();
+const btn=document.getElementById('toTop'),prog=document.getElementById('toTopProg');
+const C=2*Math.PI*46;
+prog.style.strokeDasharray=C;
+function update(){
+ const max=document.documentElement.scrollHeight-window.innerHeight;
+ const p=max>0?Math.min(Math.max(window.scrollY/max,0),1):0;
+ prog.style.strokeDashoffset=C*(1-p);
+ btn.classList.toggle('show',window.scrollY>300);
+}
+let ticking=false;
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{update();ticking=false})}},{passive:true});
+addEventListener('resize',update);
+update();
 // Dismissible announcement ticker
 const announcementClose=$('#announcement-close');
 try{if(sessionStorage.getItem('itqan-announcement-closed')==='1')document.documentElement.dataset.announcementClosed='true'}catch{}
@@ -349,19 +410,14 @@ contactForm.addEventListener('submit',async event=>{
  }finally{
   submitButton.disabled=false;submitButton.textContent=originalSubmitText;
  }
-});$('#top').addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
-// Floating contact widget and once-per-session greeting.
-const chatWidget=$('#chat-widget'),chatToggle=$('#chat-toggle'),chatPanel=$('#chat-panel'),chatClose=$('#chat-close'),chatBadge=$('#chat-badge'),chatGreeting=$('#chat-greeting'),chatGreetingClose=$('#chat-greeting-close');
-let chatIsOpen=false,chatGreetingShown=false,chatWasOpened=false;
-try{chatGreetingShown=sessionStorage.getItem('itqan-contact-greeting-shown')==='1';chatWasOpened=sessionStorage.getItem('itqan-contact-options-opened')==='1'}catch{}
-if(chatWasOpened)chatBadge.hidden=true;
-function showChatGreeting(){if(chatGreetingShown||chatWasOpened||chatIsOpen)return;chatGreetingShown=true;chatGreeting.setAttribute('aria-hidden','false');chatGreeting.classList.add('is-visible');try{sessionStorage.setItem('itqan-contact-greeting-shown','1')}catch{}}
-function hideChatGreeting(){chatGreeting.classList.remove('is-visible');chatGreeting.setAttribute('aria-hidden','true');chatGreetingShown=true;try{sessionStorage.setItem('itqan-contact-greeting-shown','1')}catch{}}
-function setChatOpen(open){chatIsOpen=open;chatPanel.classList.toggle('is-open',open);chatPanel.setAttribute('aria-hidden',String(!open));chatToggle.setAttribute('aria-expanded',String(open));chatToggle.setAttribute('aria-label',open?'Close contact options':'Open contact options');chatWidget.classList.toggle('chat-open',open);if(open){chatWasOpened=true;chatBadge.hidden=true;hideChatGreeting();try{sessionStorage.setItem('itqan-contact-options-opened','1')}catch{}setTimeout(()=>chatClose.focus(),0)}else chatToggle.focus()}
-chatToggle.addEventListener('click',()=>setChatOpen(!chatIsOpen));chatClose.addEventListener('click',()=>setChatOpen(false));
-chatGreetingClose.addEventListener('click',()=>{hideChatGreeting();chatToggle.focus()});
-addEventListener('keydown',event=>{if(event.key==='Escape'&&chatIsOpen)setChatOpen(false)});
-setTimeout(showChatGreeting,4000);
+});btn.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
+// Floating contact panel: close on outside click or Escape and keep keyboard focus inside while open.
+const chatWidget=$('#chat-widget'),chatPanel=$('#chat-panel'),chatClose=$('#chat-close');
+let chatIsOpen=false;
+function setChatOpen(open,{restoreFocus=true}={}){chatIsOpen=open;chatPanel.classList.toggle('is-open',open);chatPanel.setAttribute('aria-hidden',String(!open));if(open)setTimeout(()=>chatClose.focus(),0);else if(restoreFocus)chatClose.focus()}
+$$('[data-open-contact]').forEach(trigger=>trigger.addEventListener('click',event=>{event.preventDefault();setChatOpen(true,{restoreFocus:false})}));chatClose.addEventListener('click',()=>setChatOpen(false,{restoreFocus:false}));
+document.addEventListener('pointerdown',event=>{if(chatIsOpen&&!chatWidget.contains(event.target))setChatOpen(false,{restoreFocus:false})});
+addEventListener('keydown',event=>{if(!chatIsOpen)return;if(event.key==='Escape'){event.preventDefault();setChatOpen(false);return}if(event.key==='Tab'){const items=[...chatPanel.querySelectorAll('a[href],button:not(:disabled)')];const first=items[0],last=items[items.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}}});
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{const target=$(a.getAttribute('href'));if(target){$$('.dnav a,.dnav .hire,#ov a').forEach(link=>link.classList.toggle('on',link.getAttribute('href')===a.getAttribute('href')))}}));
 // Keep content animation moving on every load, including the rotating service label.
 const words=['websites','online stores','digital experiences'];let wi=0;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{const el=$('#rot');if(el){wi=(wi+1)%words.length;el.textContent=words[wi]}},2600);
@@ -415,7 +471,27 @@ $('#yr').textContent=new Date().getFullYear();
  });
 })();
 </script>
-
+<script>
+(()=>{
+ const modal=document.getElementById('demo-modal'),card=modal.querySelector('.demo-card'),stage=document.getElementById('demo-stage'),video=document.getElementById('demo-video'),trigger=document.getElementById('demo-trigger'),closeButton=modal.querySelector('.demo-close'),playButton=document.getElementById('demo-play'),bigPlay=document.getElementById('demo-big-play'),muteButton=document.getElementById('demo-mute'),unmuteButton=document.getElementById('demo-unmute'),seek=document.getElementById('demo-seek'),current=document.getElementById('demo-current'),duration=document.getElementById('demo-duration'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let returnFocus=null,idleTimer=0,opened=false;
+ const formatTime=value=>{if(!Number.isFinite(value))return '0:00';const seconds=Math.floor(value);return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')};
+ function updateState(){const playing=!video.paused&&!video.ended;stage.classList.toggle('is-playing',playing);playButton.setAttribute('aria-label',playing?'Pause video':'Play video');playButton.querySelector('.demo-play-icon').style.display=playing?'none':'';playButton.querySelector('.demo-pause-icon').style.display=playing?'':'none';muteButton.setAttribute('aria-label',video.muted?'Unmute video':'Mute video');muteButton.querySelector('.demo-sound-icon').style.display=video.muted?'none':'';muteButton.querySelector('.demo-muted-icon').style.display=video.muted?'':'none';unmuteButton.textContent=video.muted?'🔇 Tap to unmute':'🔊 Sound on';unmuteButton.setAttribute('aria-label',video.muted?'Unmute video':'Mute video')}
+ function showControls(){stage.classList.remove('controls-idle');clearTimeout(idleTimer);if(!video.paused)idleTimer=setTimeout(()=>{if(!modal.hidden&&!stage.matches(':hover')&&!stage.contains(document.activeElement))stage.classList.add('controls-idle')},2500)}
+ function play(){video.play().catch(()=>{});showControls()}
+ function pause(){video.pause();showControls()}
+ function open(from){if(opened)return;opened=true;try{sessionStorage.setItem('itqan-demo-seen-v2','1')}catch{}returnFocus=from||document.activeElement;modal.hidden=false;modal.setAttribute('aria-hidden','false');document.documentElement.classList.add('demo-locked');requestAnimationFrame(()=>modal.classList.add('is-open'));closeButton.focus();if(!reduced.matches){video.muted=true;updateState();play()}else updateState()}
+ function close(){if(modal.hidden)return;modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');modal.hidden=true;document.documentElement.classList.remove('demo-locked');pause();video.currentTime=0;stage.classList.remove('controls-idle');opened=false;clearTimeout(idleTimer);if(returnFocus&&returnFocus.isConnected)returnFocus.focus();else{document.body.setAttribute('tabindex','-1');document.body.focus();document.body.removeAttribute('tabindex')}}
+ window.openAIDemo=from=>open(from||trigger);trigger.addEventListener('click',()=>open(trigger));closeButton.addEventListener('click',close);modal.addEventListener('click',event=>{if(event.target===modal)close()});
+ function togglePlay(){video.paused?play():pause()}
+ playButton.addEventListener('click',togglePlay);bigPlay.addEventListener('click',togglePlay);video.addEventListener('click',()=>{if(!video.paused)pause();else play()});muteButton.addEventListener('click',()=>{video.muted=!video.muted;updateState()});unmuteButton.addEventListener('click',()=>{video.muted=!video.muted;updateState();if(!video.muted)play()});
+ video.addEventListener('play',updateState);video.addEventListener('pause',updateState);video.addEventListener('volumechange',updateState);video.addEventListener('loadedmetadata',()=>{duration.textContent=formatTime(video.duration);seek.disabled=!Number.isFinite(video.duration)});video.addEventListener('timeupdate',()=>{current.textContent=formatTime(video.currentTime);if(Number.isFinite(video.duration)&&!seek.matches(':active'))seek.value=String(video.currentTime/video.duration*1000)});seek.addEventListener('input',()=>{if(Number.isFinite(video.duration))video.currentTime=Number(seek.value)/1000*video.duration});
+ stage.addEventListener('pointermove',showControls);stage.addEventListener('pointerdown',showControls);stage.addEventListener('focusin',showControls);stage.addEventListener('pointerleave',()=>{if(!video.paused)showControls()});
+ modal.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();close();return}if(event.code==='Space'&&event.target===card){event.preventDefault();togglePlay();return}if(event.key==='Tab'){const items=[...card.querySelectorAll('button:not([hidden]),input:not([disabled])')].filter(item=>item.getClientRects().length);const first=items[0],last=items[items.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}}});
+ let alreadySeen=false;try{alreadySeen=sessionStorage.getItem('itqan-demo-seen-v2')==='1'}catch{}if(!alreadySeen)window.addEventListener('load',()=>setTimeout(()=>{let seen=false;try{seen=sessionStorage.getItem('itqan-demo-seen-v2')==='1'}catch{}if(!seen)open(document.activeElement)},1500),{once:true});
+ updateState();
+})();
+</script>
 
 </body>
 </html>
