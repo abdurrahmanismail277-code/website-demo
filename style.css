@@ -421,9 +421,9 @@ body.about-page{--announce-h:0px;font-family:'Hanken Grotesk',Inter,system-ui,sa
 .about-prose{max-width:770px;margin:0 0 90px;color:var(--mute);font-size:clamp(1rem,1.35vw,1.1rem);line-height:1.85}
 .about-prose p{margin:0 0 22px}
 .about-prose .about-intro{color:var(--fg);font-size:1.18em;line-height:1.7}
-.about-reading.reading-ready .reading-word{display:inline-block;color:var(--mute);transition:color .35s ease,transform .35s ease,text-shadow .35s ease}
-.about-reading.reading-ready .reading-word.is-read{color:var(--fg)}
-.about-reading.reading-ready .reading-word.is-current{color:var(--acc);transform:translateY(-1px);text-shadow:0 0 14px color-mix(in srgb,var(--acc) 24%,transparent)}
+.about-prose .about-reading{color:var(--fg)}
+.about-page.motion-enabled .reveal-text .reveal-word{opacity:.3;transition:opacity 150ms ease-out}
+.about-page.motion-enabled .reveal-text .reveal-word--accent{color:var(--acc)}
 .about-subhead{overflow:hidden;margin:64px 0 20px;color:var(--fg);font:800 clamp(1.8rem,4vw,3rem)/1.05 Archivo,var(--sy),sans-serif;letter-spacing:-.045em}
 .about-subhead span{display:block}
 .about-page.motion-enabled .about-subhead span{transform:translateY(110%);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
@@ -448,7 +448,8 @@ body.about-page{--announce-h:0px;font-family:'Hanken Grotesk',Inter,system-ui,sa
 .about-actions .btn.pri{color:#fff}
 @media(max-width:760px){.about-top{padding:116px 18px 0}.about-main{padding:24px 18px 80px}.about-headline{font-size:clamp(2.7rem,13vw,5.6rem);margin-bottom:34px}.about-prose{margin-bottom:65px}.about-subhead{margin-top:50px}.about-kickerline{margin-top:54px}.about-closing{margin-top:68px}}
 @media(max-width:360px){.about-headline{font-size:2.55rem}.about-kickerline{font-size:.61rem}}
-@media(prefers-reduced-motion:reduce){.about-word,.about-subhead span,.about-closing,.about-reading.reading-ready .reading-word{opacity:1;transform:none;transition:none;text-shadow:none}body{animation:none}html.page-leaving body{opacity:1;transform:none;transition:none}}
+@media print{.about-page .reveal-word{opacity:1!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.about-word,.about-subhead span,.about-closing{opacity:1;transform:none;transition:none;text-shadow:none}.about-page.motion-enabled .reveal-text .reveal-word{opacity:1!important;transition:none!important}body{animation:none}html.page-leaving body{opacity:1;transform:none;transition:none}}
 
 
 /* Featured research card */

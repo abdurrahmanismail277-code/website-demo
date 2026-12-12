@@ -8,33 +8,49 @@ if(aboutPage){
  }));
  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(!reducedMotion)aboutPage.classList.add('motion-enabled');
- const readingParagraph=document.querySelector('.about-reading');
- if(!reducedMotion&&readingParagraph){
-  const readingWords=[];
-  const wordNodes=document.createDocumentFragment();
-  (readingParagraph.textContent.match(/\s+|\S+/g)||[]).forEach(part=>{
-   if(/^\s+$/.test(part))wordNodes.append(document.createTextNode(part));
-   else{const word=document.createElement('span');word.className='reading-word';word.textContent=part;readingWords.push(word);wordNodes.append(word)}
-  });
-  readingParagraph.replaceChildren(wordNodes);
-  readingParagraph.classList.add('reading-ready');
-  let readingFrame=0;
-  function updateReadingProgress(){
-   readingFrame=0;
-   const guide=innerHeight*.54;
-   let currentWord=null;
-   readingWords.forEach(word=>{
-    const bounds=word.getBoundingClientRect();
-    const center=bounds.top+bounds.height/2;
-    if(center<=guide)word.classList.add('is-read');
-    else if(!currentWord&&bounds.top<innerHeight&&bounds.bottom>0)currentWord=word;
+ const revealParagraphs=[...document.querySelectorAll('.about-main p.reveal-text')];
+ let revealEnabled=false;
+ if(!reducedMotion&&revealParagraphs.length){
+  revealEnabled=true;
+  const paragraphWords=new Map(),activeParagraphs=new Set();
+  revealParagraphs.forEach(paragraph=>{
+   const words=[],walker=document.createTreeWalker(paragraph,NodeFilter.SHOW_TEXT),textNodes=[];
+   while(walker.nextNode())textNodes.push(walker.currentNode);
+   textNodes.forEach(textNode=>{
+    const parts=textNode.nodeValue.match(/\s+|\S+/g)||[],fragment=document.createDocumentFragment();
+    parts.forEach(part=>{
+     if(/^\s+$/.test(part))fragment.append(document.createTextNode(part));
+     else{const word=document.createElement('span');word.className='reveal-word';word.textContent=part;if(paragraph.classList.contains('about-reading')&&words.length===0&&part==='I')word.classList.add('reveal-word--accent');words.push(word);fragment.append(word)}
+    });
+    textNode.parentNode.replaceChild(fragment,textNode);
    });
-   readingWords.forEach(word=>word.classList.toggle('is-current',word===currentWord));
+   paragraphWords.set(paragraph,words);
+  });
+  let revealFrame=0,showAllText=false;
+  const clamp=value=>Math.max(0,Math.min(1,value));
+  function updateParagraph(paragraph){
+   const words=paragraphWords.get(paragraph);if(!words||!words.length)return;
+   const bounds=paragraph.getBoundingClientRect(),height=innerHeight;
+   const progress=clamp((height*.85-bounds.top)/(bounds.height+height*.4));
+   words.forEach((word,index)=>{const wordProgress=clamp(progress*words.length-index);word.style.opacity=String(.3+.7*wordProgress)});
   }
-  function queueReadingProgress(){if(!readingFrame)readingFrame=requestAnimationFrame(updateReadingProgress)}
-  addEventListener('scroll',queueReadingProgress,{passive:true});
-  addEventListener('resize',queueReadingProgress,{passive:true});
-  updateReadingProgress();
+  function updateReveal(){revealFrame=0;if(showAllText)revealParagraphs.forEach(paragraph=>paragraphWords.get(paragraph).forEach(word=>word.style.opacity='1'));else activeParagraphs.forEach(updateParagraph);updateProgress()}
+  function queueReveal(){if(!revealFrame)revealFrame=requestAnimationFrame(updateReveal)}
+  if('IntersectionObserver'in window){
+   const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+    if(entry.isIntersecting)activeParagraphs.add(entry.target);
+    else{activeParagraphs.delete(entry.target);updateParagraph(entry.target)}
+    queueReveal();
+   }),{rootMargin:'85% 0px 55% 0px'});
+   revealParagraphs.forEach(paragraph=>revealObserver.observe(paragraph));
+  }else revealParagraphs.forEach(paragraph=>activeParagraphs.add(paragraph));
+  revealParagraphs.forEach(updateParagraph);
+  addEventListener('scroll',queueReveal,{passive:true});
+  addEventListener('resize',queueReveal,{passive:true});
+  addEventListener('load',queueReveal,{once:true});
+  if(document.fonts?.ready)document.fonts.ready.then(queueReveal,queueReveal);
+  if('ResizeObserver'in window){const heightObserver=new ResizeObserver(queueReveal);heightObserver.observe(document.documentElement);heightObserver.observe(document.body);heightObserver.observe(document.querySelector('.about-main'))}
+  document.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='f'){showAllText=true;revealParagraphs.forEach(paragraph=>paragraphWords.get(paragraph).forEach(word=>word.style.opacity='1'))}},true);
  }
  const animated=[...document.querySelectorAll('.word-reveal,.about-subhead,.about-closing')];
  if(!reducedMotion&&'IntersectionObserver'in window){
@@ -48,7 +64,6 @@ if(aboutPage){
   const scrollable=document.documentElement.scrollHeight-innerHeight;
   if(progress)progress.style.width=(scrollable>0?Math.min(100,scrollY/scrollable*100):0)+'%';
  }
- addEventListener('scroll',updateProgress,{passive:true});
- addEventListener('resize',updateProgress,{passive:true});
+ if(!revealEnabled){addEventListener('scroll',updateProgress,{passive:true});addEventListener('resize',updateProgress,{passive:true})}
  updateProgress();
 }
