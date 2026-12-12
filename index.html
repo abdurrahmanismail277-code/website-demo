@@ -30,6 +30,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Newsreader:ital,wght@1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
+.approach{--approach-surface:var(--card);--approach-border:var(--line);--approach-muted:var(--mute);--approach-ink:var(--fg);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(240px,.85fr);align-items:center;gap:clamp(28px,5vw,72px);width:min(100%,1000px);margin:54px 0 0;padding:24px;border:1px solid var(--approach-border);border-radius:18px;background:color-mix(in srgb,var(--approach-surface) 75%,transparent);box-shadow:0 20px 50px rgba(0,0,0,.12)}
+.approach .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.approach-window{justify-self:center;width:min(320px,100%);aspect-ratio:320/660;min-width:0;padding:7px;overflow:hidden;border:1px solid var(--approach-border);border-radius:44px;background:var(--approach-surface);box-shadow:0 16px 42px rgba(0,0,0,.2)}
+.approach-screen{--scroll:0px;width:100%;height:100%;overflow:hidden;border-radius:36px;background:var(--approach-surface)}
+.approach-shot{display:block;width:100%;height:auto;object-fit:cover;object-position:top;transform:translateY(0)}
+.approach-shot.is-scrolling{animation:approach-scroll 8s ease-in-out infinite;will-change:transform}
+@keyframes approach-scroll{0%,10%{transform:translateY(0)}50%,60%{transform:translateY(calc(var(--scroll) * -1))}100%{transform:translateY(0)}}
+.approach-steps{display:grid;gap:0;list-style:none;padding:0}.approach-step{position:relative;min-height:112px;padding:13px 0 18px 25px;border-left:1px solid var(--approach-border);opacity:.56;transition:opacity .3s cubic-bezier(.2,.8,.2,1),color .3s cubic-bezier(.2,.8,.2,1)}
+.approach-step::before{content:"";position:absolute;top:0;left:-1px;width:2px;height:100%;background:var(--acc);transform:scaleY(var(--step-progress,0));transform-origin:top;opacity:0;transition:opacity .25s}
+.approach-step.is-active{opacity:1;color:var(--acc)}.approach-step.is-active::before{opacity:1}
+.approach-number{display:block;margin-bottom:8px;color:var(--approach-muted);font:400 .68rem var(--mo);letter-spacing:.08em}.approach-step.is-active .approach-number{color:var(--acc)}
+.approach-step h3{margin:0 0 4px;color:var(--approach-ink);font:700 1.1rem/1.2 var(--sy);letter-spacing:-.02em}.approach-step.is-active h3{color:var(--acc)}.approach-step p{color:var(--approach-muted);font-size:.82rem;line-height:1.5}
+.approach-reveal{opacity:0;transform:translateY(16px);transition:opacity .65s cubic-bezier(.2,.8,.2,1),transform .65s cubic-bezier(.2,.8,.2,1)}.approach-reveal.is-visible{opacity:1;transform:translateY(0)}.approach-reveal:nth-child(2){transition-delay:.12s}
+@media(max-width:760px){.approach{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:36px;padding:14px;border-radius:14px}.approach-window{justify-self:center}.approach-steps{grid-template-columns:minmax(0,1fr);gap:0}.approach-step{min-height:0;padding:12px 8px 14px 16px}.approach-step h3{font-size:.98rem}.approach-step p{font-size:.82rem}}
+@media(max-width:420px){.approach{margin-inline:-2px;padding:10px}.approach-step{padding-left:12px}}
+@media(prefers-reduced-motion:reduce){.approach-shot{animation:none;transform:none;will-change:auto}.approach-reveal{opacity:1;transform:none;transition:none}.approach-step,.approach-step::before{transition:none}}
 .demo-trigger{min-height:44px;padding:10px 17px;font-size:.88rem}
 .demo-modal{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;overflow:hidden;overscroll-behavior:contain;padding:max(12px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom));box-sizing:border-box;background:rgba(0,0,0,.88);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s ease}
 .demo-modal[hidden]{display:none}.demo-modal.is-open{opacity:1;visibility:visible}
@@ -45,17 +61,13 @@ html.demo-locked{overflow:hidden}html.demo-locked body{overflow:hidden;transform
 </style>
 <script src="main.js" defer></script>
 <style>
-.totop{position:fixed;right:24px;bottom:35vh;width:60px;height:60px;padding:0;border:1px solid rgba(0,0,0,.08);border-radius:50%;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;z-index:9999;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s}
-.totop.show{opacity:1;visibility:visible;transform:none}
-.totop:hover{transform:translateY(-2px)}
-.totop:active{transform:scale(.95)}
-.totop:focus-visible{outline:2px solid #f97316;outline-offset:3px}
-.totop .ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none}
-.totop circle{fill:none;stroke-width:4}
-.totop .track{stroke:#e5e5e5}
-.totop .prog{stroke:#f97316;stroke-linecap:round}
-.totop .arrow{position:absolute;top:50%;left:50%;width:26px;height:26px;transform:translate(-50%,-50%);fill:none;stroke:#111;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-@media(max-width:600px){.totop{width:52px;height:52px;right:16px}}
+.totop{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:240;display:grid;width:40px;height:40px;place-items:center;padding:0;border:1px solid #ff5a1f;border-radius:50%;background:var(--card);color:var(--fg);box-shadow:0 3px 12px rgba(0,0,0,.18);cursor:pointer;opacity:0;pointer-events:none;visibility:hidden;transform:translateY(8px);transition:opacity .22s ease,transform .22s ease,visibility .22s ease,background .2s ease,border-color .2s ease,color .2s ease}
+.totop.show{opacity:1;pointer-events:auto;visibility:visible;transform:translateY(0)}
+.totop:hover,.totop:focus-visible{border-color:#ff5a1f;background:#ff5a1f;color:#fff}
+.totop:focus-visible{outline:2px solid #ff5a1f;outline-offset:3px}
+.totop:active{transform:scale(.96)}
+.totop .top-arrow{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:479px){.totop{right:14px;width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){.totop{transition:none}}
 </style>
 </head>
@@ -173,14 +185,17 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){
    <p class="lead">Itqan Codes is a freelance web design studio from Nigeria. We create thoughtful, fast, and distinctive <span class="rot" id="rot">websites</span> for people and brands ready to move forward.</p>
    <div class="cta"><a class="btn pri" href="#projects">Explore my work</a><button class="btn calendly-outline calendly-booking" type="button" aria-label="Book a free 15-minute call (opens scheduling window)"><svg class="calendar-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg>Book a free 15-minute call</button><button class="btn demo-trigger" id="demo-trigger" type="button">Watch demo</button></div>
    <a class="hero-resume" href="resume.html">Download resume ↓</a>
-   <div class="hero-code" aria-label="A small JavaScript code sample">
-    <div class="hero-code-top"><i class="hero-code-dot"></i><i class="hero-code-dot"></i><i class="hero-code-dot"></i><span class="hero-code-file">itqan.js</span></div>
-    <pre aria-hidden="true"><span class="ln">01</span><span class="kw">const</span> approach = {
-<span class="ln">02</span>  design: <span class="str">'thoughtful'</span>,
-<span class="ln">03</span>  build: <span class="str">'responsive'</span>,
-<span class="ln">04</span>  launch: <span class="bool">true</span>
-<span class="ln">05</span>};</pre>
-   </div>
+   <section class="approach" aria-labelledby="approach-title">
+    <h2 id="approach-title" class="sr-only">My approach</h2>
+    <div class="approach-window approach-reveal" tabindex="0" aria-label="Bismak Excel and Technical Services website preview on a phone. Hover or focus to pause the scrolling preview.">
+     <div class="approach-screen"><img class="approach-shot" src="assets/bismak-mobile.webp" alt="Bismak Excel &amp; Technical Services website on a phone" width="304" loading="lazy"></div>
+    </div>
+    <ol class="approach-steps" aria-label="Project approach">
+     <li class="approach-step approach-reveal is-active" data-approach-step="0" aria-current="step"><span class="approach-number">01</span><h3>Design</h3><p>Shape a clear, thoughtful experience.</p></li>
+     <li class="approach-step approach-reveal" data-approach-step="1"><span class="approach-number">02</span><h3>Build</h3><p>Make it fast, responsive, and reliable.</p></li>
+     <li class="approach-step approach-reveal" data-approach-step="2"><span class="approach-number">03</span><h3>Launch</h3><p>Share your work with the world.</p></li>
+    </ol>
+   </section>
   </div>
  </div>
  <div class="mq" id="mq"></div>
@@ -188,25 +203,95 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){
 
 
 
-<section id="projects"><div class="ghost" aria-hidden="true">Projects</div><div class="wrap">
- <h2>Selected <em>work</em></h2>
- <p class="ai-projects-intro">Explore a focused collection of AI automation concepts for customer experience, communication, education, and business workflows. <a href="ai-projects.html">View all AI automation projects <span aria-hidden="true">↗</span></a></p>
- <div class="fl"><button class="on" data-f="all">ALL</button><button data-f="Business">BUSINESS</button><button data-f="Education">EDUCATION</button><button data-f="Design">DESIGN</button></div>
- <div class="grid">
-  <article class="card" data-c="Business"><div class="shot"><iframe src="https://bismakexcelservice.com" loading="lazy" title="Preview of bismakexcelservice.com" tabindex="-1"></iframe><span class="cat">Business</span></div><div class="cb"><span class="mono"><span>01 / Business</span><span>2025</span></span><h3>bismakexcelservice.com</h3><p>A clear, professional web presence for an Excel and business services company.</p><a class="btn" href="https://bismakexcelservice.com" target="_blank" rel="noopener">Preview website ↗</a></div></article>
-  <article class="card" data-c="Education"><div class="shot"><iframe src="https://arresalahinstitute.com" loading="lazy" title="Preview of arresalahinstitute.com" tabindex="-1"></iframe><span class="cat">Education</span></div><div class="cb"><span class="mono"><span>02 / Education</span><span>2026</span></span><h3>arresalahinstitute.com</h3><p>A focused learning experience for an institute committed to knowledge and growth.</p><a class="btn" href="https://arresalahinstitute.com" target="_blank" rel="noopener">Preview website ↗</a></div></article>
-  </div>
-</div></section>
+<section class="work-section" id="projects">
+ <div class="work-wrap">
+  <header class="work-intro">
+   <h2>Selected work</h2>
+   <p>Websites and web apps I have designed and built, or helped build, and what each one is made with.</p>
+  </header>
+
+  <div class="project-list" id="project-list"></div>
+  <template id="project-card-template">
+   <article class="project">
+    <div class="device-preview" aria-label="Project preview">
+     <div class="device-laptop">
+      <div class="device-laptop__lid">
+       <div class="device-screen device-laptop__screen"><div class="device-placeholder" aria-hidden="true"></div><img class="device-image device-image--desktop" width="1440" height="900" loading="lazy"></div>
+      </div>
+      <div class="device-laptop__base"></div>
+     </div>
+     <div class="device-phone">
+      <div class="device-screen device-phone__screen"><div class="device-placeholder" aria-hidden="true"></div><img class="device-image device-image--mobile" width="390" height="845" loading="lazy"></div>
+     </div>
+    </div>
+    <header class="project-head">
+     <p class="project-meta"><span data-year></span><span data-type></span></p><h3 data-title></h3>
+     <p class="project-note" data-note hidden></p>
+     <p class="figure" data-figure-wrap hidden><strong data-figure></strong><span data-figure-label></span></p>
+     <div class="project-actions"><a class="btn-pill" data-primary></a></div>
+    </header>
+    <div class="project-body">
+     <div class="project-text" data-details><div data-overview></div><span class="mono bismak-eyebrow" data-built-label hidden>WHAT I BUILT</span><ul class="how" data-how></ul><div class="bismak-result" data-result hidden><span class="mono bismak-eyebrow">RESULT</span><p data-result-text></p></div><a class="btn-link" data-visit></a></div>
+     <dl class="facts" data-facts></dl>
+    </div>
+   </article>
+  </template>
+  <script>
+  (() => {
+   const projects = [
+    {slug:"bismak",title:"Bismak Excel Technical Services",url:"https://bismakexcelservice.com",desktop:"assets/work/bismak-desktop.jpg",mobile:"assets/work/bismak-mobile.jpg",year:"2025",type:"Corporate website and client portal",primary:"Visit the live site",primaryExternal:true,eyebrow:"THE BRIEF",overview:"Bismak serves operators such as Total, ExxonMobil and NNPC but needed a website that shows what it does in one place. The brief was to present six technical services, its regulatory licences and its client base, and make it easy to request a quote or call.",builtLabel:"WHAT I BUILT",how:["A page for each service (pressure testing, non-destructive testing, tank fabrication, calibration, cleaning, construction), each ending in a request button.","Licences and the client logo wall placed directly under the hero to build trust early.","A separate /portal area for clients and staff."],result:"Every service page now ends in a single request button, so visitors can ask for a quote or call in one step.",facts:[["Role","Web designer and developer"],["Client","Bismak Excel and Technical Services Ltd, an indigenous oil and gas contractor in Lagos, active since 2009"],["Scope","Marketing site and client portal"],["Stack","HTML, CSS, JavaScript"],["Year","2025"]]},
+    {slug:"internflare",title:"Internflare",url:"https://internflare.net",desktop:"assets/work/internflare-desktop.jpg",mobile:"assets/work/internflare-mobile.jpg",year:"2026",type:"Web application, team project",note:"Team project",primary:"Read the case study",overview:"The platform helps early-career talent and people considering their next role find internships, jobs and learning options to build their skills.",how:["Single-page app shell, so screens change without a full page reload.","Set up with the brand colour and to be added to a phone's home screen.","I worked on the frontend and tested the web app."],facts:[["Role","Contributor, team project"],["Client","Internflare"],["Stack","JavaScript single-page app"],["Year","2026"]]},
+    {slug:"fikrora",title:"Fikrora",url:"https://fikrora.com",desktop:"assets/work/fikrora-desktop.jpg",mobile:"assets/work/fikrora-mobile.jpg",year:"2026",type:"Bilingual studio website, team project",note:"Team project",figure:"2",figureLabel:"languages, English and Arabic, with right-to-left layout",primary:"Read the case study",overview:"Fikrora sells clinic software, ERP and POS systems, QR menus and business websites. The site had to explain these plainly to Iraqi and international clients, in Arabic and English, and lead to one action: an email about their idea.",how:["English at the root and a full right-to-left Arabic version at /ar.","A gallery of real MediCore clinic screens, served as WebP for fast loading.","Hand-written pages with no heavy framework, and plain email links instead of a contact form to maintain."],facts:[["Role","Contributor, team project"],["Client","Fikrora, a four-person freelance software team in Iraq"],["Stack","HTML, CSS, JavaScript, SVG, WebP"],["Year","2026"]]},
+    {slug:"sakeenah",title:"Sakeenah",url:"https://www.sakeenah.live",desktop:"assets/work/sakeenah-desktop.jpg",mobile:"assets/work/sakeenah-mobile.jpg",year:"2026",type:"App launch website",figure:"4",figureLabel:"guided pathways introduced on the site",primary:"Read the case study",overview:"Sakeenah needed a calm, trustworthy landing site that explains the app, collects newsletter sign-ups and sends visitors to the App Store and Google Play.",how:["Next.js pages, including privacy and terms pages that the app stores require.","Qur'anic text set in proper Arabic script with translation and reference beside it.","A working tap-to-count tasbih on the page, so visitors can try the app's feel before installing."],facts:[["Role","Web designer and developer"],["Client","Sakeenah, an Islamic app with guided pathways, short reflections and dhikr tools"],["Stack","Next.js, React, CSS"],["Year","2026"]]}
+   ];
+   const list=document.getElementById("project-list"),template=document.getElementById("project-card-template");
+   const make=(tag,text)=>{const node=document.createElement(tag);node.textContent=text;return node};
+   const externalize=(link,url,label,hasLabel=false)=>{link.href=url;link.target="_blank";link.rel="noopener noreferrer";const hidden=make("span","(opens in a new tab)");hidden.className="btn-sr-only";if(!hasLabel)link.append(make("span",label));link.append(hidden)};
+   projects.forEach((project,index)=>{
+    const card=template.content.firstElementChild.cloneNode(true),detailId=project.slug+"-details";
+    card.classList.add("project-"+project.slug);card.style.setProperty("--entry-delay",(index*80)+"ms");card.querySelector(".device-preview").setAttribute("aria-label",project.title+" laptop and phone preview");
+    card.querySelector("[data-year]").textContent=project.year;card.querySelector("[data-type]").textContent=project.type;card.querySelector("[data-title]").textContent=project.title;
+    const note=card.querySelector("[data-note]");if(project.note){note.hidden=false;note.textContent=project.note}
+    const figure=card.querySelector("[data-figure-wrap]");if(project.figure){figure.hidden=false;figure.querySelector("[data-figure]").textContent=project.figure;figure.querySelector("[data-figure-label]").textContent=project.figureLabel}
+    const primary=card.querySelector("[data-primary]");primary.append(make("span",project.primary));const icon=document.createElement("span");icon.className="btn-pill__icon";icon.setAttribute("aria-hidden","true");icon.innerHTML='<svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M7 7h10v10"/></svg>';primary.append(icon);
+    if(project.primaryExternal)externalize(primary,project.url,project.primary,true);else primary.href="#"+detailId;
+    const details=card.querySelector("[data-details]");details.id=detailId;const overview=card.querySelector("[data-overview]");
+    if(project.eyebrow){const label=make("span",project.eyebrow);label.className="mono bismak-eyebrow";overview.append(label)}
+    overview.append(make("p",project.overview));
+    if(project.builtLabel)card.querySelector("[data-built-label]").hidden=false;
+    project.how.forEach(item=>card.querySelector("[data-how]").append(make("li",item)));
+    if(project.result){const result=card.querySelector("[data-result]");result.hidden=false;result.querySelector("[data-result-text]").textContent=project.result}
+    const visit=card.querySelector("[data-visit]");const arrow=document.createElementNS("http://www.w3.org/2000/svg","svg");arrow.setAttribute("viewBox","0 0 24 24");arrow.setAttribute("fill","none");arrow.setAttribute("aria-hidden","true");const path=document.createElementNS("http://www.w3.org/2000/svg","path");path.setAttribute("d","M7 17 17 7M7 7h10v10");arrow.append(path);externalize(visit,project.url,"Visit the live site");visit.append(arrow);
+    project.facts.forEach(([term,value])=>{const row=document.createElement("div");row.append(make("dt",term),make("dd",value));card.querySelector("[data-facts]").append(row)});
+    [[ ".device-image--desktop",project.desktop,project.title+" homepage on a laptop",1440,900 ],[ ".device-image--mobile",project.mobile,project.title+" website on a phone",390,844 ]].forEach(([selector,src,alt,width,height])=>{const image=card.querySelector(selector),screen=image.closest(".device-screen"),placeholder=screen.querySelector(".device-placeholder");placeholder.textContent=project.title;image.src=src;image.alt=alt;image.width=width;image.height=height;image.addEventListener("load",()=>{image.classList.add("is-loaded");placeholder.hidden=true;measure(image,screen)});image.addEventListener("error",()=>{image.hidden=true;placeholder.hidden=false})});
+    list.append(card);
+   });
+   function measure(image,screen){if(!image.naturalWidth)return;const distance=Math.max(0,image.getBoundingClientRect().height-screen.clientHeight);screen.style.setProperty("--scroll",distance+"px");image.classList.toggle("has-scroll",distance>1)}
+   function measureAll(){document.querySelectorAll(".device-screen").forEach(screen=>{const image=screen.querySelector(".device-image");if(image&&!image.hidden)measure(image,screen)})}
+   window.addEventListener("resize",measureAll,{passive:true});
+   if("ResizeObserver"in window){const resizeObserver=new ResizeObserver(measureAll);document.querySelectorAll(".device-screen").forEach(screen=>resizeObserver.observe(screen))}
+   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+   if(reduced.matches)document.querySelectorAll(".project").forEach(card=>card.classList.add("is-entered"));
+   else if("IntersectionObserver"in window){
+    const entrance=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-entered");entrance.unobserve(entry.target)}}),{threshold:.12});
+    document.querySelectorAll(".project").forEach(card=>entrance.observe(card));
+    if(matchMedia("(hover: none) and (pointer: coarse)").matches){const touch=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-scroll-once");touch.unobserve(entry.target)}}),{threshold:.25});document.querySelectorAll(".project").forEach(card=>touch.observe(card))}
+   }else document.querySelectorAll(".project").forEach(card=>card.classList.add("is-entered"));
+  })();
+  </script>
+  <p class="work-cta">Have a project in mind? <a class="project-link" href="#contact" data-open-contact>Let's talk</a></p>
+ </div>
+</section>
 
 <section id="research"><div class="ghost" aria-hidden="true">Research</div><div class="wrap">
  <span class="mono">Research / Mechanical Engineering</span>
  <h2>Selected <em>research</em></h2>
  <article class="card research-card rv">
-  <span class="research-status">Published on Academia.edu</span>
   <h3>Design and Theoretical Performance Analysis of a Solar Powered Water Pumping System for Agricultural Applications in Nigeria</h3>
   <p>A design and theoretical performance study of a solar-powered water pumping system for agricultural use in Nigeria.</p>
   <div class="research-tags"><span>Solar Energy</span><span>Water Pumping</span><span>Agricultural Engineering</span><span>Nigeria</span></div>
-  <a class="btn pri" href="https://www.academia.edu/182637354/DESIGN_AND_THEORETICAL_PERFORMANCE_ANALYSIS_OF_A_SOLAR_POWERED_WATER_PUMPING_SYSTEM_FOR_AGRICULTURAL_APPLICATIONS_IN_NIGERIA" target="_blank" rel="noopener noreferrer">Read the paper &#8599;</a>
+  <p class="research-meta">Published on Academia.edu</p>
+  <a class="btn-pill" href="https://www.academia.edu/182637354/DESIGN_AND_THEORETICAL_PERFORMANCE_ANALYSIS_OF_A_SOLAR_POWERED_WATER_PUMPING_SYSTEM_FOR_AGRICULTURAL_APPLICATIONS_IN_NIGERIA" target="_blank" rel="noopener noreferrer"><span>Read the paper</span><span class="btn-pill__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M7 7h10v10"/></svg></span><span class="btn-sr-only">(opens in a new tab)</span></a>
  </article>
 </div></section>
 
@@ -311,8 +396,7 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){
  </section>
 </div>
 <button class="totop" id="toTop" type="button" aria-label="Back to top">
- <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="46"/><circle class="prog" id="toTopProg" cx="50" cy="50" r="46"/></svg>
- <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+ <svg class="top-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 <div class="chat-widget" id="chat-widget">
   <section class="chat-panel" id="chat-panel" role="dialog" aria-label="Contact options" aria-modal="false" aria-hidden="true">
@@ -327,6 +411,18 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){
 
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+// Approach preview: reveal on entry, pause on hover/focus, and sync the active step to the loop.
+(()=>{
+ const component=$('.approach');if(!component)return;
+ const frame=component.querySelector('.approach-window'),screen=component.querySelector('.approach-screen'),image=component.querySelector('.approach-shot'),steps=$$('.approach-step',component),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ if('IntersectionObserver'in window){const reveal=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');reveal.unobserve(entry.target)}}),{threshold:.14});$$('.approach-reveal',component).forEach(item=>reveal.observe(item))}else $$('.approach-reveal',component).forEach(item=>item.classList.add('is-visible'));
+ frame.addEventListener('mouseenter',()=>{image.style.animationPlayState='paused'});frame.addEventListener('mouseleave',()=>{image.style.animationPlayState='running'});frame.addEventListener('focusin',()=>{image.style.animationPlayState='paused'});frame.addEventListener('focusout',event=>{if(!frame.contains(event.relatedTarget))image.style.animationPlayState='running'});
+ function setActive(active,progress=0){steps.forEach((step,index)=>{const on=index===active;step.classList.toggle('is-active',on);if(on){step.setAttribute('aria-current','step');step.style.setProperty('--step-progress',String(progress))}else{step.removeAttribute('aria-current');step.style.removeProperty('--step-progress')}})}
+ function updateScroll(){const distance=image.getBoundingClientRect().height-screen.clientHeight;screen.style.setProperty('--scroll',`${Math.max(0,distance)}px`);const animate=distance>0&&!reduce.matches;image.classList.toggle('is-scrolling',animate);if(!animate)setActive(0);else if(!syncing)requestAnimationFrame(sync)}
+ let syncing=false;
+ function sync(){const animation=image.getAnimations().find(item=>item.animationName==='approach-scroll');if(!animation||reduce.matches){syncing=false;setActive(0);return}syncing=true;const phase=((Number(animation.currentTime)||0)%8000)/8000;let progress=0;if(phase<.1)progress=0;else if(phase<.5)progress=(phase-.1)/.4;else if(phase<.6)progress=1;else progress=(1-phase)/.4;progress=Math.max(0,Math.min(1,progress));const active=Math.min(2,Math.floor(progress*3));setActive(active,progress*3-active);requestAnimationFrame(sync)}
+ image.addEventListener('load',updateScroll);window.addEventListener('resize',updateScroll);if(reduce.addEventListener)reduce.addEventListener('change',updateScroll);updateScroll();
+})();
 const KEY='5928d458-0824-4c73-914a-1a121bf63a3f';
 const CALENDLY_URL='https://calendly.com/abdurrahmanismail277/30min';
 const email='itqancodes@gmail.com';
@@ -352,20 +448,18 @@ const toolkitIcons={
  automation:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e5a400" d="m13.2 1-9 12h6l-.8 10 10.4-13h-6.4z"/></svg>'
 };
 $('#mq').innerHTML=services.map(([name,items])=>`<div class="mr"><span class="lb">${name}<br>Toolkit</span><div class="trk">${[...items,...items,...items,...items].map(([label,icon])=>`<span class="it"><span class="tool-icon" aria-hidden="true">${toolkitIcons[icon]}</span>${label}</span>`).join('')}</div></div>`).join('');
-// Motion and scroll progress
-const btn=document.getElementById('toTop'),prog=document.getElementById('toTopProg');
-const C=2*Math.PI*46;
-prog.style.strokeDasharray=C;
-function update(){
- const max=document.documentElement.scrollHeight-window.innerHeight;
- const p=max>0?Math.min(Math.max(window.scrollY/max,0),1):0;
- prog.style.strokeDashoffset=C*(1-p);
- btn.classList.toggle('show',window.scrollY>300);
-}
+// Back-to-top control
+const btn=document.getElementById('toTop');
 let ticking=false;
-addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{update();ticking=false})}},{passive:true});
-addEventListener('resize',update);
-update();
+function updateToTop(){
+ if(ticking)return;
+ ticking=true;
+ requestAnimationFrame(()=>{btn.classList.toggle('show',window.scrollY>400);ticking=false});
+}
+window.addEventListener('scroll',updateToTop,{passive:true});
+window.addEventListener('resize',updateToTop);
+updateToTop();
+btn.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
 // Dismissible announcement ticker
 const announcementClose=$('#announcement-close');
 try{if(sessionStorage.getItem('itqan-announcement-closed')==='1')document.documentElement.dataset.announcementClosed='true'}catch{}
@@ -411,7 +505,7 @@ contactForm.addEventListener('submit',async event=>{
  }finally{
   submitButton.disabled=false;submitButton.textContent=originalSubmitText;
  }
-});btn.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
+});
 // Floating contact panel: close on outside click or Escape and keep keyboard focus inside while open.
 const chatWidget=$('#chat-widget'),chatPanel=$('#chat-panel'),chatClose=$('#chat-close');
 let chatIsOpen=false;
