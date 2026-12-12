@@ -314,13 +314,30 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){
 <section id="faq"><div class="ghost" aria-hidden="true">Asked questions</div><div class="wrap fq">
  <div><span class="mono">Frequently asked questions</span><h2 style="margin-top:10px">FAQ</h2></div>
  <div>
-  <details><summary>What kind of websites do you build?</summary><p>I build fast, beautiful websites for businesses, personal brands, institutions, and creative teams.</p></details>
-  <details><summary>How long does a project take?</summary><p>Most projects take between two and six weeks, depending on the scope, content, and features required.</p></details>
-  <details><summary>Do you work with clients outside Nigeria?</summary><p>Yes. I work with clients in Nigeria and worldwide through clear communication and remote collaboration.</p></details>
-  <details><summary>Do you hold coding classes?</summary><p>Yes, I do. Get in touch to learn more about the classes and current availability.</p></details>
-  <details><summary>Do you provide website maintenance?</summary><p>Yes. I offer WordPress updates, content changes, performance improvements, and ongoing website maintenance.</p></details>
+  <details><summary id="faq-question-cost" aria-expanded="false" aria-controls="faq-answer-cost">How much does a website cost?</summary><p id="faq-answer-cost">It depends on the number of pages and features. Message me on WhatsApp with your idea and I'll send a clear quote within a day.</p></details>
+  <details><summary id="faq-question-process" aria-expanded="false" aria-controls="faq-answer-process">How does the process work?</summary><p id="faq-answer-process">We start with a short call or WhatsApp chat about your goals. Then I send a design for your approval, build it, and you review it before launch.</p></details>
+  <details><summary id="faq-question-websites" aria-expanded="false" aria-controls="faq-answer-websites">What kind of websites do you build?</summary><p id="faq-answer-websites">I build fast, beautiful websites for businesses, personal brands, institutions, and creative teams.</p></details>
+  <details><summary id="faq-question-timeline" aria-expanded="false" aria-controls="faq-answer-timeline">How long does a project take?</summary><p id="faq-answer-timeline">Most projects take between two and six weeks, depending on the scope, content, and features required.</p></details>
+  <details><summary id="faq-question-start" aria-expanded="false" aria-controls="faq-answer-start">What do you need from me to start?</summary><p id="faq-answer-start">Your logo, brand colours if you have them, your text and photos, and examples of sites you like. If you don't have content yet, I can guide you on what to prepare.</p></details>
+  <details><summary id="faq-question-revisions" aria-expanded="false" aria-controls="faq-answer-revisions">How many revisions do I get?</summary><p id="faq-answer-revisions">Two rounds of changes are included in every project. Extra rounds can be added if needed.</p></details>
+  <details><summary id="faq-question-payments" aria-expanded="false" aria-controls="faq-answer-payments">How do payments work?</summary><p id="faq-answer-payments">A deposit to begin, then the balance before launch. Details are agreed in writing before work starts.</p></details>
+  <details><summary id="faq-question-mobile" aria-expanded="false" aria-controls="faq-answer-mobile">Will my website work well on phones?</summary><p id="faq-answer-mobile">Yes. Every site I build is designed mobile first and tested on different screen sizes.</p></details>
+  <details><summary id="faq-question-domain" aria-expanded="false" aria-controls="faq-answer-domain">Do you help with a domain and hosting?</summary><p id="faq-answer-domain">Yes. I help you choose and set up both, and the domain stays registered in your name.</p></details>
+  <details><summary id="faq-question-google" aria-expanded="false" aria-controls="faq-answer-google">Will people be able to find my site on Google?</summary><p id="faq-answer-google">I build with clean code, fast loading and proper page titles and descriptions, which gives your site a good start in search.</p></details>
+  <details><summary id="faq-question-redesign" aria-expanded="false" aria-controls="faq-answer-redesign">Can you redesign my existing website?</summary><p id="faq-answer-redesign">Yes. I can refresh the design and fix speed and mobile problems while keeping your content.</p></details>
+  <details><summary id="faq-question-edit" aria-expanded="false" aria-controls="faq-answer-edit">Can I update the website myself?</summary><p id="faq-answer-edit">Yes. Where it suits the project, I build it so you can edit text and images easily, and I show you how.</p></details>
+  <details><summary id="faq-question-international" aria-expanded="false" aria-controls="faq-answer-international">Do you work with clients outside Nigeria?</summary><p id="faq-answer-international">Yes. I work with clients in Nigeria and worldwide through clear communication and remote collaboration.</p></details>
+  <details><summary id="faq-question-maintenance" aria-expanded="false" aria-controls="faq-answer-maintenance">Do you provide website maintenance?</summary><p id="faq-answer-maintenance">Yes. I offer WordPress updates, content changes, performance improvements, and ongoing website maintenance.</p></details>
  </div>
 </div></section>
+<script>
+document.querySelectorAll('#faq details').forEach(item => {
+ const question = item.querySelector('summary');
+ const syncExpanded = () => question.setAttribute('aria-expanded', String(item.open));
+ syncExpanded();
+ item.addEventListener('toggle', syncExpanded);
+});
+</script>
 
 <section id="contact"><div class="ghost" aria-hidden="true">Contact</div>
 <div class="wrap connect-wrap" id="connect" aria-labelledby="connect-title">
