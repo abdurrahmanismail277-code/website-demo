@@ -3,7 +3,7 @@
  const stack=document.createElement('div');stack.className='to-top-stack';
  const button=document.createElement('button');
  button.className='to-top';button.type='button';button.setAttribute('aria-label','Back to top');button.setAttribute('aria-hidden','true');button.tabIndex=-1;
- button.innerHTML='<svg class="to-top__ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="to-top__ring-track" cx="28" cy="28" r="26"/><circle class="to-top__ring-progress" cx="28" cy="28" r="26"/></svg><svg class="to-top__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3m-8 8 8-8 8 8"/></svg>';
+ button.innerHTML='<svg class="to-top__ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="to-top__ring-track" cx="28" cy="28" r="26" transform="rotate(-90 28 28)"/><circle class="to-top__ring-progress" cx="28" cy="28" r="26" transform="rotate(-90 28 28)"/></svg><svg class="to-top__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3m-8 8 8-8 8 8"/></svg>';
  stack.append(button);
  const chatWidget=document.querySelector('#chat-widget');if(chatWidget)stack.append(chatWidget);
  document.body.append(stack);
