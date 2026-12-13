@@ -139,7 +139,7 @@ body.packages-page{min-width:320px;overflow-x:hidden;background:var(--bg);color:
  var banner=document.getElementById('cookie-consent');
  var status=document.getElementById('cookie-status');
  function readChoice(){var found=document.cookie.split('; ').find(function(item){return item.indexOf('itqancodes-cookie-choice=')===0});return found?decodeURIComponent(found.split('=').slice(1).join('=')):''}
- function saveChoice(choice){document.cookie='itqancodes-cookie-choice='+encodeURIComponent(choice)+'; Max-Age=15552000; Path=/packages-02ulqujm; SameSite=Lax';banner.hidden=true;status.textContent=choice==='accepted'?'Cookie choice saved: accepted.':'Cookie choice saved: rejected.'}
+ function saveChoice(choice){document.cookie='itqancodes-cookie-choice='+encodeURIComponent(choice)+'; Max-Age=15552000; Path=/packages; SameSite=Lax';banner.hidden=true;status.textContent=choice==='accepted'?'Cookie choice saved: accepted.':'Cookie choice saved: rejected.'}
  if(!readChoice())banner.hidden=false;
  banner.querySelectorAll('[data-cookie-choice]').forEach(function(button){button.addEventListener('click',function(){saveChoice(button.getAttribute('data-cookie-choice'))})});
 })();
