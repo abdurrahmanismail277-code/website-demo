@@ -58,6 +58,23 @@
 html.demo-locked{overflow:hidden}html.demo-locked body{overflow:hidden;transform:none!important;filter:none!important;perspective:none!important;contain:none!important;animation:none!important}
 @media(max-width:520px){.demo-modal{padding:max(8px,env(safe-area-inset-top)) 16px max(8px,env(safe-area-inset-bottom))}.demo-card{max-width:calc(100vw - 32px);padding:14px;border-radius:12px}.demo-head{padding-right:54px}.demo-caption{font-size:14px}.demo-controls{inset:auto 0 0;gap:5px;padding:24px 8px 8px}.demo-control{width:34px;height:34px}.demo-time{display:none}.demo-unmute{top:12px;bottom:auto;left:12px;min-height:36px;padding-inline:9px;font-size:.62rem}}
 @media(prefers-reduced-motion:reduce){.demo-modal,.demo-card,.demo-controls,.demo-big-play{transition:none}}
+.company-strip{--company-logo-gap:48px;--company-logo-marquee-duration:4s;padding:24px 0 28px;overflow:hidden}
+.company-strip .work-wrap{min-width:0}
+.company-strip-label{margin:0 0 15px;color:var(--mute);font:400 14px/1.5 Inter,sans-serif;text-align:center}
+.company-strip-viewport{overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 48px,#000 calc(100% - 48px),transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 48px,#000 calc(100% - 48px),transparent)}
+.company-strip-track{display:flex;width:max-content;will-change:transform;animation:company-marquee var(--company-logo-marquee-duration) linear infinite}
+.company-strip-group{display:flex;flex:none;align-items:center;gap:var(--company-logo-gap);margin:0;padding:0 var(--company-logo-gap) 0 0;list-style:none}
+.company-strip-group li{display:flex;flex:none;align-items:center;height:32px}
+.company-strip-group img{display:block;width:auto;height:32px;max-width:180px;object-fit:contain;opacity:1;transition:opacity .25s}
+.company-strip-group img:hover,.company-strip-group img:focus-visible{opacity:.82}
+.company-strip-group .company-logo--sakeenah{filter:brightness(0) invert(1)}
+.company-strip-group .company-logo--internflare{mix-blend-mode:screen}
+
+.company-strip-group img:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.company-strip-viewport:hover .company-strip-track,.company-strip-viewport:focus-within .company-strip-track{animation-play-state:paused}
+@keyframes company-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(min-width:761px){.company-strip{--company-logo-gap:72px;padding:32px 0 38px}.company-strip-label{text-align:left}.company-strip-viewport{mask-image:linear-gradient(to right,transparent,#000 96px,#000 calc(100% - 96px),transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 96px,#000 calc(100% - 96px),transparent)}.company-strip-group li,.company-strip-group img{height:40px}}
+@media(prefers-reduced-motion:reduce){.company-strip-track{width:auto;justify-content:center;flex-wrap:wrap;gap:0;animation:none;will-change:auto}.company-strip-group{flex-wrap:wrap;justify-content:center;gap:var(--company-logo-gap);padding:0}.company-strip-group[aria-hidden="true"]{display:none}.company-strip-viewport{overflow:visible;mask-image:none;-webkit-mask-image:none}}
 </style>
 <script src="main.js" defer></script>
 
@@ -193,6 +210,33 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){
  <div class="mq" id="mq"></div>
 </div></section>
 
+
+<!-- To add another logo, copy one li into both copies and update the duration. -->
+<section class="company-strip" aria-labelledby="company-strip-title" style="--company-logo-marquee-duration:24s">
+ <div class="work-wrap">
+  <h2 class="company-strip-label" id="company-strip-title">Companies I have worked with</h2>
+  <div class="company-strip-viewport">
+   <div class="company-strip-track">
+    <ul class="company-strip-group">
+     <li><img src="bismak-logo.svg" alt="Bismak logo" width="160" height="92" loading="lazy" tabindex="0"></li>
+     <li><img src="assets/logos/fikrora-logo.svg" alt="Fikrora logo" width="490" height="112" loading="lazy" tabindex="0"></li>
+     <li><img class="company-logo--internflare" src="assets/logos/internflare-logo.jpeg" alt="Internflare logo" width="1025" height="365" loading="lazy" tabindex="0"></li>
+     <li><img class="company-logo--sakeenah" src="assets/logos/sakeenah-logo.png" alt="Sakeenah logo" width="220" height="214" loading="lazy" tabindex="0"></li>
+     <li><img src="assets/logos/apex-house-logo.svg" alt="The Apex House logo" width="455" height="135" loading="lazy" tabindex="0"></li>
+     <li><img class="company-logo--arresalah" src="assets/logos/arresalah-logo.png" alt="Arresalah logo" width="1280" height="1280" loading="lazy" tabindex="0"></li>
+    </ul>
+    <ul class="company-strip-group" aria-hidden="true">
+     <li><img src="bismak-logo.svg" alt="" width="160" height="92" loading="lazy" tabindex="-1"></li>
+     <li><img src="assets/logos/fikrora-logo.svg" alt="" width="490" height="112" loading="lazy" tabindex="-1"></li>
+     <li><img class="company-logo--internflare" src="assets/logos/internflare-logo.jpeg" alt="" width="1025" height="365" loading="lazy" tabindex="-1"></li>
+     <li><img class="company-logo--sakeenah" src="assets/logos/sakeenah-logo.png" alt="" width="220" height="214" loading="lazy" tabindex="-1"></li>
+     <li><img src="assets/logos/apex-house-logo.svg" alt="" width="455" height="135" loading="lazy" tabindex="-1"></li>
+     <li><img class="company-logo--arresalah" src="assets/logos/arresalah-logo.png" alt="" width="1280" height="1280" loading="lazy" tabindex="-1"></li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
 
 
 <section class="work-section" id="projects">
