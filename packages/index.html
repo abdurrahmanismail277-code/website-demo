@@ -62,13 +62,14 @@ body.packages-page{min-width:320px;overflow-x:hidden;background:var(--bg);color:
 .why-list li{padding:11px 0;border-bottom:1px solid var(--hairline);color:#dedbd4}
 .commitment{margin:clamp(40px,7vw,76px) 0 0;padding:clamp(24px,5vw,48px);background:#111;color:#f4f1ea}
 .commitment h2{max-width:750px}.commitment p{margin:0 0 15px;color:#d1cec7}.commitment p:last-child{margin:0;color:var(--fg);font-weight:600}
-.cookie-consent{position:fixed;z-index:500;inset:auto 20px calc(88px + env(safe-area-inset-bottom,0px));width:min(760px,calc(100% - 40px));margin-inline:auto;padding:18px 20px;border:1px solid var(--line);background:#141414;color:var(--fg)}
-.cookie-consent[hidden]{display:none}.cookie-layout{display:flex;align-items:center;justify-content:space-between;gap:20px}.cookie-copy h2{margin:0 0 4px;font:700 1rem/1.3 Syne,sans-serif}.cookie-copy p{margin:0;color:var(--mute);font-size:.82rem;line-height:1.5}.cookie-actions{display:flex;flex:none;gap:9px}.cookie-actions button{min-height:42px;padding:8px 14px;border:1px solid var(--line);background:transparent;color:var(--fg);font:600 .8rem Inter,sans-serif;cursor:pointer}.cookie-actions button:hover{border-color:var(--acc);color:var(--acc)}.cookie-actions button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.cookie-consent{width:min(560px,calc(100% - 32px));max-width:none;max-height:calc(100% - 32px);margin:auto;padding:clamp(22px,5vw,34px);border:1px solid var(--line);background:#141414;color:var(--fg)}
+.cookie-consent::backdrop{background:rgba(0,0,0,.78)}.cookie-layout{display:flex;flex-direction:column;gap:22px}.cookie-copy h2{margin:0 0 8px;font:700 1.25rem/1.3 Syne,sans-serif}.cookie-copy p{margin:0;color:var(--mute);font-size:.9rem;line-height:1.6}.cookie-actions{display:flex;flex-wrap:wrap;gap:10px}.cookie-actions button{min-height:44px;padding:9px 16px;border:1px solid var(--line);background:transparent;color:var(--fg);font:600 .84rem Inter,sans-serif;cursor:pointer}.cookie-actions button:hover{border-color:var(--acc);color:var(--acc)}.cookie-actions button:focus-visible,.cookie-settings:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.cookie-settings{position:fixed;z-index:490;left:20px;bottom:20px;min-height:42px;padding:8px 14px;border:1px solid var(--line);background:#141414;color:var(--fg);font:500 .8rem Inter,sans-serif;cursor:pointer}.cookie-settings:hover{border-color:var(--acc);color:var(--acc)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:700px){.packages-shell{width:min(var(--page-width),calc(100% - 36px))}.package-head{grid-template-columns:minmax(0,1fr);gap:10px}.package-price{text-align:left}.feature-list,.why-list{grid-template-columns:1fr}.service-row{grid-template-columns:1fr;gap:8px}.service-price{text-align:left;white-space:normal}.cookie-consent{inset:auto 12px calc(84px + env(safe-area-inset-bottom,0px));width:calc(100% - 24px);padding:15px}.cookie-layout{align-items:stretch;flex-direction:column;gap:12px}.cookie-actions{width:100%}.cookie-actions button{flex:1}.glance-table,.glance-table tbody{display:block}.glance-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.glance-table tr{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:4px 10px;padding:14px 0;border-bottom:1px solid var(--hairline)}.glance-table td{padding:0;border:0}.glance-table td:first-child{grid-column:1;grid-row:1 / span 2;width:auto;padding:0;color:var(--acc);font:500 .72rem/1.9 var(--mo)}.glance-table td:nth-child(2){grid-column:2;grid-row:1;font-weight:600}.glance-table td:nth-child(3){grid-column:2 / 4;grid-row:2;color:var(--mute);font-size:.82rem}.glance-table td:nth-child(3)::before{content:"Best for: ";color:var(--fg);font-weight:600}.glance-table td:nth-child(4){grid-column:3;grid-row:1;text-align:right;font-weight:600}}
+@media(max-width:700px){.packages-shell{width:min(var(--page-width),calc(100% - 36px))}.package-head{grid-template-columns:minmax(0,1fr);gap:10px}.package-price{text-align:left}.feature-list,.why-list{grid-template-columns:1fr}.service-row{grid-template-columns:1fr;gap:8px}.service-price{text-align:left;white-space:normal}.cookie-actions{flex-direction:column}.cookie-actions button{width:100%}.cookie-settings{left:12px;bottom:12px}.glance-table,.glance-table tbody{display:block}.glance-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.glance-table tr{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:4px 10px;padding:14px 0;border-bottom:1px solid var(--hairline)}.glance-table td{padding:0;border:0}.glance-table td:first-child{grid-column:1;grid-row:1 / span 2;width:auto;padding:0;color:var(--acc);font:500 .72rem/1.9 var(--mo)}.glance-table td:nth-child(2){grid-column:2;grid-row:1;font-weight:600}.glance-table td:nth-child(3){grid-column:2 / 4;grid-row:2;color:var(--mute);font-size:.82rem}.glance-table td:nth-child(3)::before{content:"Best for: ";color:var(--fg);font-weight:600}.glance-table td:nth-child(4){grid-column:3;grid-row:1;text-align:right;font-weight:600}}
 @media(max-width:420px){.packages-shell{width:calc(100% - 32px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pdf-button,.cookie-actions button{transition:none}}
-@media print{body.packages-page{background:#fff!important;color:#111!important}.packages-page .packages-shell{width:100%;max-width:none}.packages-header,.packages-section{border-color:#bbb}.packages-page h1,.packages-page h2,.packages-page h3,.packages-page p,.packages-page li,.packages-page td,.packages-page th,.package-price,.package-price small,.packages-page .packages-brand{color:#111!important}.packages-page .packages-brand span,.packages-page .package-number{color:#111!important}.jump-row,.cookie-consent,.to-top,.pdf-button{display:none!important}.packages-header{padding-top:0}.packages-section{padding:24px 0}.package-card{break-inside:avoid;page-break-inside:avoid}.feature-list li,.glance-table th,.glance-table td,.service-row,.why-list li{border-color:#ccc}.commitment{background:#fff!important;color:#111!important;border:1px solid #111}.commitment p,.commitment p:last-child{color:#111!important}}
+@media print{body.packages-page{background:#fff!important;color:#111!important}.packages-page .packages-shell{width:100%;max-width:none}.packages-header,.packages-section{border-color:#bbb}.packages-page h1,.packages-page h2,.packages-page h3,.packages-page p,.packages-page li,.packages-page td,.packages-page th,.package-price,.package-price small,.packages-page .packages-brand{color:#111!important}.packages-page .packages-brand span,.packages-page .package-number{color:#111!important}.jump-row,.cookie-consent,.cookie-settings,.to-top,.pdf-button{display:none!important}.packages-header{padding-top:0}.packages-section{padding:24px 0}.package-card{break-inside:avoid;page-break-inside:avoid}.feature-list li,.glance-table th,.glance-table td,.service-row,.why-list li{border-color:#ccc}.commitment{background:#fff!important;color:#111!important;border:1px solid #111}.commitment p,.commitment p:last-child{color:#111!important}}
 </style>
 </head>
 <body class="packages-page">
@@ -78,8 +79,8 @@ body.packages-page{min-width:320px;overflow-x:hidden;background:var(--bg);color:
   <div class="packages-brand" aria-label="Itqancodes">itqan<span>.</span>codes</div>
   <p class="packages-kicker">Packages &amp; pricing</p>
   <h1>Website development packages &amp; pricing</h1>
-  <p class="packages-tagline">Building with Amanah. Delivering with Excellence.</p>
-  <!-- The PDF download button is omitted until the PDF is available in assets/. -->
+ <p class="packages-tagline">Building with Amanah. Delivering with Excellence.</p>
+  <a class="pdf-button" href="../assets/Itqancodes-Packages-and-Pricing.pdf" download>Download PDF</a>
  </div>
 </header>
 <nav class="packages-shell jump-row" aria-label="On this page"><a href="#packages">Packages</a><a href="#additional-services">Additional services</a><a href="#important-information">Important information</a></nav>
@@ -130,18 +131,22 @@ body.packages-page{min-width:320px;overflow-x:hidden;background:var(--bg);color:
  <div class="commitment"><h2>Every project is an opportunity to create something meaningful.</h2><p>At Itqancodes, every project is an opportunity to create something meaningful. We approach our work with responsibility, transparency and excellence.</p><p>We believe in building with Amanah, maintaining professional standards and delivering solutions that genuinely serve our clients.</p><p>To enquire or book a project, reply to the message that shared this page.</p></div>
 </section>
 </main>
-<div class="cookie-consent" id="cookie-consent" role="region" aria-label="Cookie preferences" hidden>
- <div class="cookie-layout"><div class="cookie-copy"><h2>Cookie preferences</h2><p>This page doesn’t use analytics or advertising cookies. A first-party cookie remembers your accept or reject choice.</p></div><div class="cookie-actions"><button type="button" data-cookie-choice="accepted">Accept cookies</button><button type="button" data-cookie-choice="rejected">Reject cookies</button></div></div>
-</div>
+<dialog class="cookie-consent" id="cookie-consent" aria-labelledby="cookie-title" aria-describedby="cookie-description">
+ <div class="cookie-layout"><div class="cookie-copy"><h2 id="cookie-title">Cookie preferences</h2><p id="cookie-description">This page doesn’t use analytics or advertising cookies. A first-party cookie remembers your accept or reject choice.</p></div><div class="cookie-actions"><button type="button" data-cookie-choice="accepted">Accept cookies</button><button type="button" data-cookie-choice="rejected">Reject cookies</button></div></div>
+</dialog>
+<button class="cookie-settings" id="cookie-settings" type="button">Cookie settings</button>
 <p class="sr-only" id="cookie-status" role="status" aria-live="polite"></p>
 <script>
 (function(){
- var banner=document.getElementById('cookie-consent');
+ var dialog=document.getElementById('cookie-consent');
+ var settings=document.getElementById('cookie-settings');
  var status=document.getElementById('cookie-status');
  function readChoice(){var found=document.cookie.split('; ').find(function(item){return item.indexOf('itqancodes-cookie-choice=')===0});return found?decodeURIComponent(found.split('=').slice(1).join('=')):''}
- function saveChoice(choice){document.cookie='itqancodes-cookie-choice='+encodeURIComponent(choice)+'; Max-Age=15552000; Path=/packages; SameSite=Lax';banner.hidden=true;status.textContent=choice==='accepted'?'Cookie choice saved: accepted.':'Cookie choice saved: rejected.'}
- if(!readChoice())banner.hidden=false;
- banner.querySelectorAll('[data-cookie-choice]').forEach(function(button){button.addEventListener('click',function(){saveChoice(button.getAttribute('data-cookie-choice'))})});
+ function openDialog(){if(!dialog.open)dialog.showModal()}
+ function saveChoice(choice){document.cookie='itqancodes-cookie-choice='+encodeURIComponent(choice)+'; Max-Age=15552000; Path=/packages; SameSite=Lax';dialog.close();status.textContent=choice==='accepted'?'Cookie choice saved: accepted.':'Cookie choice saved: rejected.'}
+ settings.addEventListener('click',openDialog);
+ dialog.querySelectorAll('[data-cookie-choice]').forEach(function(button){button.addEventListener('click',function(){saveChoice(button.getAttribute('data-cookie-choice'))})});
+ if(!readChoice())openDialog();
 })();
 </script>
 <script src="../to-top.js" defer></script>
