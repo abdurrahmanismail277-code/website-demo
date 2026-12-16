@@ -75,6 +75,28 @@ html.demo-locked{overflow:hidden}html.demo-locked body{overflow:hidden;transform
 @keyframes company-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(min-width:761px){.company-strip{--company-logo-gap:72px;padding:32px 0 38px}.company-strip-label{text-align:left}.company-strip-viewport{mask-image:linear-gradient(to right,transparent,#000 96px,#000 calc(100% - 96px),transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 96px,#000 calc(100% - 96px),transparent)}.company-strip-group li,.company-strip-group img{height:40px}}
 @media(prefers-reduced-motion:reduce){.company-strip-track{width:auto;justify-content:center;flex-wrap:wrap;gap:0;animation:none;will-change:auto}.company-strip-group{flex-wrap:wrap;justify-content:center;gap:var(--company-logo-gap);padding:0}.company-strip-group[aria-hidden="true"]{display:none}.company-strip-viewport{overflow:visible;mask-image:none;-webkit-mask-image:none}}
+
+.dnav{display:none}
+#floating-theme{position:fixed;left:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:310;display:grid;width:52px;height:52px;place-items:center;margin:0;padding:0;border:1px solid rgba(255,255,255,.15);border-radius:50%;background:rgba(0,0,0,.88);color:var(--fg);box-shadow:0 8px 24px rgba(0,0,0,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer;transition:background 200ms ease,border-color 200ms ease,transform 200ms ease}
+#floating-theme:hover{border-color:rgba(255,255,255,.35);transform:scale(1.05)}
+
+#floating-theme svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+
+
+
+
+
+
+
+
+
+footer{padding-bottom:40px}
+footer .wrap{overflow:hidden}
+footer .footer-bottom{flex-direction:column;align-items:flex-start;gap:0}
+.footer-bottom .footer-logo{margin-top:36px}
+#floating-theme:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){#floating-theme{transition:none}}
 </style>
 <script src="main.js" defer></script>
 
@@ -95,6 +117,10 @@ html.il,html.il body{overflow:hidden}
 @keyframes ib{to{visibility:hidden}}
 @keyframes ifs{to{visibility:hidden;opacity:0;pointer-events:none}}
 @media(prefers-reduced-motion:reduce){#intro{transition:none}#intro .c{animation:none}}
+
+
+
+
 </style>
 <div id="intro" aria-label="Introduction"><div id="it"></div></div>
 <noscript><style>#intro{display:none}</style></noscript>
@@ -159,8 +185,9 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){
 <header><div class="pill">
  <a href="#home" class="logo" aria-label="itqan.codes, home">itqan<span class="logo-dot">.</span><span class="logo-domain">codes</span></a>
  <nav class="dnav" aria-label="Main"><a href="#home" class="on">Home</a><a href="#projects">Projects</a><a href="#research">Research</a><a href="about.html">About</a><a href="choose-web-developer-in-nigeria.html">Insights</a><a href="#contact" data-open-contact>Contact</a><a class="hire" href="#contact" data-open-contact>Let's talk</a></nav>
- <div class="right"><button class="circ" id="theme" aria-label="Toggle theme">◐</button><button class="circ" id="burger" aria-label="Open menu" aria-expanded="false">☰</button></div>
+ <div class="right"><button class="circ" id="burger" aria-label="Open menu" aria-expanded="false">☰</button></div>
 </div></header>
+<button id="floating-theme" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"></button>
 <div id="ov" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true" tabindex="-1">
  <button class="circ x" id="close" aria-label="Close menu">&#10005;</button>
  <div class="ov-inner">
@@ -175,7 +202,7 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){
   <aside class="ov-info" aria-label="Contact information">
    <a class="ov-kicker" href="#contact" data-open-contact>Let's talk</a>
    <button class="ov-book-link calendly-booking" type="button" aria-label="Book a free 15-minute call (opens scheduling window)">Book a free 15-minute call</button>
-   <div class="ov-socials"><a href="https://linkedin.com/in/akinjobi-abdurrahman-8bb6163a5" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/abdurrahmanismail277-code/adulxdivsey" target="_blank" rel="noopener">GitHub</a></div>
+   <div class="ov-socials"><a href="https://linkedin.com/in/akinjobi-abdurrahman-8bb6163a5" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/abdurrahmanismail277-code" target="_blank" rel="noopener">GitHub</a></div>
    <p class="ov-location">Based in Nigeria // Working worldwide</p>
   </aside>
  </div>
@@ -415,7 +442,7 @@ document.querySelectorAll('#faq details').forEach(item => {
 <footer>
  <div class="wrap">
   <div class="footer-left">
-   <a href="#home" class="logo footer-logo" aria-label="itqan.codes, home">itqan<span class="logo-dot">.</span><span class="logo-domain">codes</span></a>
+
    <div class="footer-actions" role="group" aria-label="CV and booking">
     <a class="footer-action footer-action-outline" href="resume.html" target="_blank" rel="noopener noreferrer" aria-label="Download CV">
      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3 1.4 1.42-5 5a1 1 0 0 1-1.4 0l-5-5 1.4-1.42 3.3 3.3V4a1 1 0 0 1 1-1ZM5 19h14v2H5z"/></svg>
@@ -428,15 +455,16 @@ document.querySelectorAll('#faq details').forEach(item => {
     <div class="footer-social-item"><a class="footer-social-link" href="https://www.behance.net/itqancodes" target="_blank" rel="noopener noreferrer" aria-label="Behance" title="Behance"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M16.969 16.927a2.561 2.561 0 0 0 1.901.677 2.501 2.501 0 0 0 1.531-.475c.362-.235.636-.584.779-.99h2.585a5.091 5.091 0 0 1-1.9 2.896 5.292 5.292 0 0 1-3.091.88 5.839 5.839 0 0 1-2.284-.433 4.871 4.871 0 0 1-1.723-1.211 5.657 5.657 0 0 1-1.08-1.874 7.057 7.057 0 0 1-.383-2.393c-.005-.8.129-1.595.396-2.349a5.313 5.313 0 0 1 5.088-3.604 4.87 4.87 0 0 1 2.376.563c.661.362 1.231.87 1.668 1.485a6.2 6.2 0 0 1 .943 2.133c.194.821.263 1.666.205 2.508h-7.699c-.063.79.184 1.574.688 2.187ZM6.947 4.084a8.065 8.065 0 0 1 1.928.198 4.29 4.29 0 0 1 1.49.638c.418.303.748.711.958 1.182.241.579.357 1.203.341 1.83a3.506 3.506 0 0 1-.506 1.961 3.726 3.726 0 0 1-1.503 1.287 3.588 3.588 0 0 1 2.027 1.437c.464.747.697 1.615.67 2.494a4.593 4.593 0 0 1-.423 2.032 3.945 3.945 0 0 1-1.163 1.413 5.114 5.114 0 0 1-1.683.807 7.135 7.135 0 0 1-1.928.259H0V4.084h6.947Zm-.235 12.9c.308.004.616-.029.916-.099a2.18 2.18 0 0 0 .766-.332c.228-.158.411-.371.534-.619.142-.317.208-.663.191-1.009a2.08 2.08 0 0 0-.642-1.715 2.618 2.618 0 0 0-1.696-.505h-3.54v4.279h3.471Zm13.635-5.967a2.13 2.13 0 0 0-1.654-.619 2.336 2.336 0 0 0-1.163.259 2.474 2.474 0 0 0-.738.62 2.359 2.359 0 0 0-.396.792c-.074.239-.12.485-.137.734h4.769a3.239 3.239 0 0 0-.679-1.785l-.002-.001Zm-13.813-.648a2.254 2.254 0 0 0 1.423-.433c.399-.355.607-.88.56-1.413a1.916 1.916 0 0 0-.178-.891 1.298 1.298 0 0 0-.495-.533 1.851 1.851 0 0 0-.711-.274 3.966 3.966 0 0 0-.835-.073H3.241v3.631h3.293v-.014ZM21.62 5.122h-5.976v1.527h5.976V5.122Z"/></svg></a><span>Behance</span></div>
     <div class="footer-social-item"><a class="footer-social-link" href="https://www.instagram.com/itqan.by.abdurrahman" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2.2A2.8 2.8 0 0 0 4.2 7v10A2.8 2.8 0 0 0 7 19.8h10a2.8 2.8 0 0 0 2.8-2.8V7A2.8 2.8 0 0 0 17 4.2H7Zm5 3.1a4.7 4.7 0 1 1 0 9.4 4.7 4.7 0 0 1 0-9.4Zm0 2.2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Zm5.1-3.4a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z"/></svg></a><span>Instagram</span></div>
     <div class="footer-social-item"><a class="footer-social-link" href="https://linkedin.com/in/akinjobi-abdurrahman-8bb6163a5" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM8.09 18.34H5.12V9.01h2.97v9.33ZM6.6 7.74a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44Zm12.27 10.6H15.9v-4.54c0-1.08-.02-2.47-1.5-2.47-1.5 0-1.73 1.17-1.73 2.39v4.62H9.7V9.01h2.85v1.27h.04c.4-.73 1.36-1.5 2.8-1.5 2.99 0 3.54 1.97 3.54 4.53v5.03Z"/></svg></a><span>LinkedIn</span></div>
-    <div class="footer-social-item"><a class="footer-social-link" href="https://github.com/abdurrahmanismail277-code/adulxdivsey" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.99 1.93 3.3 1.47.1-.72.4-1.21.72-1.49-2.47-.28-5.07-1.24-5.07-5.5 0-1.22.44-2.22 1.15-3-.12-.29-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.12-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.67.12 2.96.71.78 1.14 1.78 1.14 3 0 4.27-2.6 5.21-5.08 5.49.4.35.76 1.02.76 2.06v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg></a><span>GitHub</span></div>
+    <div class="footer-social-item"><a class="footer-social-link" href="https://github.com/abdurrahmanismail277-code" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.99 1.93 3.3 1.47.1-.72.4-1.21.72-1.49-2.47-.28-5.07-1.24-5.07-5.5 0-1.22.44-2.22 1.15-3-.12-.29-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.12-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.67.12 2.96.71.78 1.14 1.78 1.14 3 0 4.27-2.6 5.21-5.08 5.49.4.35.76 1.02.76 2.06v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg></a><span>GitHub</span></div>
    </nav></div>
   <div class="footer-divider" aria-hidden="true"></div>
   <nav class="footer-nav" aria-label="Footer navigation">
    <a href="#home">Home</a><a href="about.html">About</a><a href="about.html#skills">Skills</a><a href="#projects">Projects</a><a href="choose-web-developer-in-nigeria.html">Insights</a><a href="#contact">Contact</a><a href="privacy-policy.html">Privacy</a>
   </nav>
   <div class="footer-bottom">
-   <p>Designed and built by <span class="footer-credit-name">Itqan Codes.</span></p>
    <p class="footer-copy">&copy; <span id="yr">2026</span> Itqan</p>
+   <a href="#home" class="logo footer-logo" aria-label="itqan.codes, home">itqan<span class="logo-dot">.</span><span class="logo-domain">codes</span></a>
+   <p>Designed and built by <span class="footer-credit-name">Itqan Codes.</span></p>
   </div>
  </div>
 </footer>
@@ -564,6 +592,15 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{const target=$(a.g
 // Keep content animation moving on every load, including the rotating service label.
 const words=['websites','online stores','digital experiences'];let wi=0;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{const el=$('#rot');if(el){wi=(wi+1)%words.length;el.textContent=words[wi]}},2600);
 $('#yr').textContent=new Date().getFullYear();
+</script>
+<script>
+(()=>{
+ const button=document.getElementById('floating-theme'),root=document.documentElement;
+ let saved=null;try{saved=localStorage.getItem('itqan-theme')}catch{}
+ const initial=saved==='light'||saved==='dark'?saved:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
+ function apply(theme){const light=theme==='light';if(light)root.dataset.theme='light';else delete root.dataset.theme;button.setAttribute('aria-pressed',String(light));button.innerHTML=light?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5a8.5 8.5 0 1 0 12 12Z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'}
+ apply(initial);button.addEventListener('click',()=>{const theme=root.dataset.theme==='light'?'dark':'light';apply(theme);try{localStorage.setItem('itqan-theme',theme)}catch{}});
+})();
 </script>
 <script src="https://assets.calendly.com/assets/external/widget.js" defer></script>
 <script src="https://web3forms.com/client/script.js" async defer></script>
