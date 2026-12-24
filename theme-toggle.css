@@ -17,3 +17,19 @@
 :root[data-theme=light] .lead,:root[data-theme=light] .color-stack-copy p,:root[data-theme=light] .about-prose,:root[data-theme=light] .about-skill p,:root[data-theme=light] .about-chapter p,:root[data-theme=light] .about-closing p,:root[data-theme=light] .research-card p{color:#4A5068}
 /* Override legacy homepage toggle positioning and sizing. */
 #floating-theme.theme-button{position:relative;inset:auto;z-index:auto;width:44px;height:44px;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+/* Keep the Itqan wordmark readable on the navy header in light mode. */
+:root[data-theme=light] body>header .pill>a.logo{color:#FAF7F2!important}
+:root[data-theme=light] body>header .pill>a.logo .logo-domain{color:#C2500A!important}
+:root[data-theme=light] body>header .pill>a.logo:focus-visible{outline:2px solid #FAF7F2;outline-offset:4px;border-radius:3px}
+/* Improve contrast for secondary copy and controls across light sections. */
+:root[data-theme=light] .hero-resume,:root[data-theme=light] .company-strip-label,:root[data-theme=light] .about-back,:root[data-theme=light] .research-tags span,:root[data-theme=light] .research-card .research-meta{color:#4A5068}
+:root[data-theme=light] .approach-step{opacity:1}
+:root[data-theme=light] .btn:not(.pri){color:#141A33;border-color:#141A33}
+:root[data-theme=light] .btn:not(.pri):hover{background:#141A33;color:#FAF7F2}
+:root[data-theme=light] .announcement{background:#FAF7F2;color:#141A33}
+:root[data-theme=light] .announcement-close,:root[data-theme=light] .announcement-contact-static{background:#FAF7F2;color:#141A33}
+:root[data-theme=light] .profile-copy span{color:#4A5068}
+:root[data-theme=light] .token-search input::placeholder{color:#4A5068;opacity:1}
+:root[data-theme=light] .token-preview-label,:root[data-theme=light] .token-preview-hex,:root[data-theme=light] .color-token code{color:#4A5068}
+:root[data-theme=light] .component-selection{border-color:#A84212}
+:root[data-theme=light] .selection-arrow{color:#A84212}
