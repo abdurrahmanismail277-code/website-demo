@@ -1,5 +1,5 @@
-:root{--toggle-bg:#1C1C1E;--toggle-border:#2E2E30;--toggle-icon:#A1A1AA;--toggle-icon-hover:#F5F5F5;--toggle-shadow:0 8px 24px rgba(0,0,0,.35)}
-:root[data-theme=light]{--toggle-bg:#fff;--toggle-border:#E4E4E7;--toggle-icon:#52525B;--toggle-icon-hover:#18181B;--toggle-shadow:0 8px 24px rgba(0,0,0,.08)}
+:root{--color-bg:#0B0B0B;--color-surface:#141414;--color-text-primary:#F5F2EC;--color-text-secondary:#A1A1AA;--color-text-muted:#71717A;--color-border:#2A2A2A;--color-brand:#FF4A1C;--color-link:#F5F2EC;--color-focus:#FF4A1C;--toggle-bg:#1C1C1E;--toggle-border:#2E2E30;--toggle-icon:#A1A1AA;--toggle-icon-hover:#F5F5F5;--toggle-shadow:0 8px 24px rgba(0,0,0,.35)}
+:root[data-theme=light]{--color-bg:#FAF7F2;--color-surface:#FFFFFF;--color-text-primary:#1D1D1F;--color-text-secondary:#52525B;--color-text-muted:#6B6B73;--color-border:#E4E0D8;--color-brand:#C2410C;--color-link:#1D1D1F;--color-focus:#C2410C;--toggle-bg:#fff;--toggle-border:#E4E4E7;--toggle-icon:#52525B;--toggle-icon-hover:#18181B;--toggle-shadow:0 8px 24px rgba(0,0,0,.08)}
 .theme-button{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid var(--toggle-border);border-radius:50%;background:var(--toggle-bg);color:var(--toggle-icon);box-shadow:var(--toggle-shadow);cursor:pointer;transition:background .3s ease,border-color .3s ease,color .3s ease,transform .15s ease}.theme-button:hover{color:var(--toggle-icon-hover);background:color-mix(in srgb,var(--toggle-bg) 92%,var(--toggle-icon) 8%)}.theme-button:active{transform:scale(.96)}.theme-button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.theme-button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:opacity .3s ease,transform .3s ease}.theme-sun{opacity:1;transform:rotate(0)}.theme-moon{position:absolute;opacity:0;transform:rotate(-90deg)}.theme-button{position:relative}:root[data-theme=dark] .theme-sun{opacity:0;transform:rotate(90deg)}:root[data-theme=dark] .theme-moon{opacity:1;transform:rotate(0)}
 @media(prefers-reduced-motion:reduce){.theme-button,.theme-button svg{transition:opacity .3s ease}}
 /* Light mode header and navigation keep the site's navy identity. */
@@ -21,6 +21,15 @@
 :root[data-theme=light] body>header .pill>a.logo{color:#FAF7F2!important}
 :root[data-theme=light] body>header .pill>a.logo .logo-domain{color:#C2500A!important}
 :root[data-theme=light] body>header .pill>a.logo:focus-visible{outline:2px solid #FAF7F2;outline-offset:4px;border-radius:3px}
+:root{--bg:var(--color-bg);--card:var(--color-surface);--line:var(--color-border);--fg:var(--color-text-primary);--mute:var(--color-text-secondary);--acc:var(--color-brand);--it:var(--color-brand)}
+:root[data-theme=light]{--header-bg:#141A33;--header-text:#FAF7F2}
+:root[data-theme=light] footer{color:var(--color-text-secondary)}
+:root[data-theme=light] .footer-contact,:root[data-theme=light] .footer-nav a{color:var(--color-link)}
+:root[data-theme=light] .footer-nav a:hover,:root[data-theme=light] .footer-contact:hover{color:var(--color-brand)}
+:root[data-theme=light] .footer-credit-name{color:var(--color-text-primary)}
+:root[data-theme=light] .footer-logo .logo-domain{color:var(--color-brand)}
+:root[data-theme=light] .footer-logo .logo-dot{color:var(--color-brand)}
+:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
 /* Improve contrast for secondary copy and controls across light sections. */
 :root[data-theme=light] .hero-resume,:root[data-theme=light] .company-strip-label,:root[data-theme=light] .about-back,:root[data-theme=light] .research-tags span,:root[data-theme=light] .research-card .research-meta{color:#4A5068}
 :root[data-theme=light] .approach-step{opacity:1}
@@ -33,3 +42,9 @@
 :root[data-theme=light] .token-preview-label,:root[data-theme=light] .token-preview-hex,:root[data-theme=light] .color-token code{color:#4A5068}
 :root[data-theme=light] .component-selection{border-color:#A84212}
 :root[data-theme=light] .selection-arrow{color:#A84212}
+/* Match the existing page variables with the semantic palette in both modes. */
+:root[data-theme=light]{--bg:var(--color-bg);--card:var(--color-surface);--line:var(--color-border);--fg:var(--color-text-primary);--mute:var(--color-text-secondary);--acc:var(--color-brand);--it:var(--color-brand)}
+:root[data-theme=dark]{--bg:var(--color-bg);--card:var(--color-surface);--line:var(--color-border);--fg:var(--color-text-primary);--mute:var(--color-text-secondary);--acc:var(--color-brand);--it:var(--color-brand)}
+:root[data-theme=light] .footer-copy,:root[data-theme=light] .footer-bottom{color:var(--color-text-secondary)}
+:root[data-theme=light] .footer-nav a{color:var(--color-text-primary)}
+:root[data-theme=light] .footer-nav a:hover,:root[data-theme=light] .footer-nav a:focus-visible{color:var(--color-brand)}
