@@ -48,3 +48,5 @@
 :root[data-theme=light] .footer-copy,:root[data-theme=light] .footer-bottom{color:var(--color-text-secondary)}
 :root[data-theme=light] .footer-nav a{color:var(--color-text-primary)}
 :root[data-theme=light] .footer-nav a:hover,:root[data-theme=light] .footer-nav a:focus-visible{color:var(--color-brand)}
+:root[data-theme=light] .footer-bottom>a.footer-logo{color:#1D1D1F!important;opacity:1;visibility:visible}
+:root[data-theme=light] .footer-bottom>a.footer-logo .logo-dot,:root[data-theme=light] .footer-bottom>a.footer-logo .logo-domain{color:#C2410C!important;opacity:1;visibility:visible}
