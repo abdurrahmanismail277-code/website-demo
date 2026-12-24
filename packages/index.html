@@ -156,3 +156,9 @@ body.packages-page{min-width:320px;overflow-x:hidden;background:var(--bg);color:
 <script src="../to-top.js" defer></script>
 </body>
 </html>
+/* Gentle staggered text entrance keeps the pricing page calm and readable. */
+@keyframes package-text-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.packages-header .packages-kicker,.packages-header h1,.packages-header .packages-tagline{animation:package-text-in .65s cubic-bezier(.2,.75,.25,1) both}
+.packages-header .packages-kicker{animation-delay:.04s}.packages-header h1{animation-delay:.12s}.packages-header .packages-tagline{animation-delay:.2s}
+.packages-section>h2{animation:package-text-in .55s cubic-bezier(.2,.75,.25,1) both}
+@media(prefers-reduced-motion:reduce){.packages-header .packages-kicker,.packages-header h1,.packages-header .packages-tagline,.packages-section>h2{animation:none}}
