@@ -27,8 +27,12 @@
 <link rel="icon" type="image/jpeg" href="./favicon.jpeg?v=1">
 <link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Newsreader:ital,wght@1,400;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Syne:wght@700;800&family=Newsreader:ital,wght@1,400;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme-toggle.css">
+<script>(()=>{let t;try{t=localStorage.getItem('theme')}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<script src="theme-toggle.js" defer></script>
+<script>(()=>{try{const s=localStorage.getItem('theme');document.documentElement.dataset.theme=s==='light'||s==='dark'?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}})()</script>
 <style>
 .approach{--approach-surface:var(--card);--approach-border:var(--line);--approach-muted:var(--mute);--approach-ink:var(--fg);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(240px,.85fr);align-items:center;gap:clamp(28px,5vw,72px);width:min(100%,1000px);margin:54px 0 0;padding:24px;border:1px solid var(--approach-border);border-radius:18px;background:color-mix(in srgb,var(--approach-surface) 75%,transparent);box-shadow:0 20px 50px rgba(0,0,0,.12)}
 .approach .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -185,9 +189,8 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){
 <header><div class="pill">
  <a href="#home" class="logo" aria-label="itqan.codes, home">itqan<span class="logo-dot">.</span><span class="logo-domain">codes</span></a>
  <nav class="dnav" aria-label="Main"><a href="#home" class="on">Home</a><a href="#projects">Projects</a><a href="#research">Research</a><a href="about.html">About</a><a href="choose-web-developer-in-nigeria.html">Insights</a><a href="#contact" data-open-contact>Contact</a><a class="hire" href="#contact" data-open-contact>Let's talk</a></nav>
- <div class="right"><button class="circ" id="burger" aria-label="Open menu" aria-expanded="false">☰</button></div>
+ <div class="right"><button class="theme-button" id="floating-theme" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42 1.42m11.3-11.3 1.42 1.42"/></svg><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5a8.5 8.5 0 1 0 12 12Z"/></svg></button><button class="circ" id="burger" aria-label="Open menu" aria-expanded="false">☰</button></div>
 </div></header>
-<button id="floating-theme" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"></button>
 <div id="ov" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true" tabindex="-1">
  <button class="circ x" id="close" aria-label="Close menu">&#10005;</button>
  <div class="ov-inner">
@@ -216,10 +219,9 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){
     <span class="profile-avatar"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-10-10%20at%201.09.32%20AM-WdVArRnP4Y2sckX0mw4nhHKez0YVuT.jpeg" alt="" fetchpriority="high" decoding="async"><i class="profile-availability" aria-hidden="true"></i></span>
     <span class="profile-copy"><strong>Itqan Codes</strong><span>Web Designer · Itqancodes</span></span>
    </a>
-   <span class="mono">Itqan codes</span>
-   <h1 id="h1" class="rv" style="margin-top:14px">Websites built to bring you <em class="hero-emphasis">more customers</em> and less stress.</h1>
+   <h1 id="h1" class="rv" style="margin-top:14px">Websites built to bring you <em class="hero-emphasis"><button class="component-selection" type="button" aria-label="Change headline highlight color" aria-pressed="false">more customers<span class="component-selection__handle component-selection__handle--tl" aria-hidden="true"></span><span class="component-selection__handle component-selection__handle--tr" aria-hidden="true"></span><span class="component-selection__handle component-selection__handle--bl" aria-hidden="true"></span><span class="component-selection__handle component-selection__handle--br" aria-hidden="true"></span></button><span class="selection-arrow" role="group" tabindex="0" aria-label="Move cursor with drag or arrow keys"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M3 2v21l5.2-5.1 4.1 8.1 3-1.5-4.1-8.1H20L3 2Z"/></svg></span></em> and less stress.</h1>
    <p class="lead">Itqan Codes is a freelance web design studio from Nigeria. We create thoughtful, fast, and distinctive <span class="rot" id="rot">websites</span> for people and brands ready to move forward.</p>
-   <div class="cta"><a class="btn pri" href="#projects">Explore my work</a><button class="btn calendly-outline calendly-booking" type="button" aria-label="Book a free 15-minute call (opens scheduling window)"><svg class="calendar-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg>Book a free 15-minute call</button><button class="btn demo-trigger" id="demo-trigger" type="button">Watch demo</button></div>
+   <div class="cta"><a class="btn pri" href="#projects">Explore my work</a><button class="btn calendly-outline calendly-booking" type="button" aria-label="Book a free 15-minute call (opens scheduling window)"><svg class="calendar-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg>Book a free 15-minute call</button><button class="btn demo-trigger" id="demo-trigger" type="button">Watch demo</button></div>
    <a class="hero-resume" href="resume.html">Download resume ↓</a>
    <section class="approach" aria-labelledby="approach-title">
     <h2 id="approach-title" class="sr-only">My approach</h2>
@@ -231,6 +233,17 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){
      <li class="approach-step approach-reveal" data-approach-step="1"><span class="approach-number">02</span><h3>Build</h3><p>Make it fast, responsive, and reliable.</p></li>
      <li class="approach-step approach-reveal" data-approach-step="2"><span class="approach-number">03</span><h3>Launch</h3><p>Share your work with the world.</p></li>
     </ol>
+   </section>
+   <section class="color-stack" aria-labelledby="color-stack-title">
+    <div class="color-stack-copy"><span class="color-stack-kicker">DESIGN SYSTEM</span><div class="token-preview" aria-live="polite"><div class="token-preview-swatch" aria-hidden="true"></div><div><span class="token-preview-label">SELECTED COLOR</span><strong class="token-preview-name">brand/500</strong><code class="token-preview-hex">#FF5B1F</code></div></div><h2 id="color-stack-title">A color palette built with purpose.</h2><p>Search the tokens behind the Itqan Codes visual identity.</p></div>
+    <div class="token-panel"><label class="token-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><input type="search" placeholder="Search colors" aria-label="Search color tokens"><kbd>⌘K</kbd></label><div class="token-list" aria-live="polite">
+     <button class="color-token is-selected" type="button" data-token="brand/500 ff5b1f orange brand primary" aria-pressed="true"><i style="--swatch:#FF5B1F"></i><span>brand/500</span><code>#FF5B1F</code></button>
+     <button class="color-token" type="button" data-token="brand/200 ffd6c4 peach brand" aria-pressed="false"><i style="--swatch:#FFD6C4"></i><span>brand/200</span><code>#FFD6C4</code></button>
+     <button class="color-token" type="button" data-token="ink/900 1d1d1f black text" aria-pressed="false"><i style="--swatch:#1D1D1F"></i><span>ink/900</span><code>#1D1D1F</code></button>
+     <button class="color-token" type="button" data-token="mint/400 5fd3b3 mint accent" aria-pressed="false"><i style="--swatch:#5FD3B3"></i><span>mint/400</span><code>#5FD3B3</code></button>
+     <button class="color-token" type="button" data-token="gray/100 f2f2f3 gray neutral" aria-pressed="false"><i style="--swatch:#F2F2F3"></i><span>gray/100</span><code>#F2F2F3</code></button>
+     <p class="token-empty" hidden>No matching colors</p>
+    </div></div>
    </section>
   </div>
  </div>
@@ -593,15 +606,6 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{const target=$(a.g
 const words=['websites','online stores','digital experiences'];let wi=0;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{const el=$('#rot');if(el){wi=(wi+1)%words.length;el.textContent=words[wi]}},2600);
 $('#yr').textContent=new Date().getFullYear();
 </script>
-<script>
-(()=>{
- const button=document.getElementById('floating-theme'),root=document.documentElement;
- let saved=null;try{saved=localStorage.getItem('itqan-theme')}catch{}
- const initial=saved==='light'||saved==='dark'?saved:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
- function apply(theme){const light=theme==='light';if(light)root.dataset.theme='light';else delete root.dataset.theme;button.setAttribute('aria-pressed',String(light));button.innerHTML=light?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5a8.5 8.5 0 1 0 12 12Z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'}
- apply(initial);button.addEventListener('click',()=>{const theme=root.dataset.theme==='light'?'dark':'light';apply(theme);try{localStorage.setItem('itqan-theme',theme)}catch{}});
-})();
-</script>
 <script src="https://assets.calendly.com/assets/external/widget.js" defer></script>
 <script src="https://web3forms.com/client/script.js" async defer></script>
 <script>
@@ -680,7 +684,50 @@ $('#yr').textContent=new Date().getFullYear();
 })();
 </script>
 
+<script>
+(() => {
+  const selection = document.querySelector('.component-selection');
+  const arrow = document.querySelector('.selection-arrow');
+  if (!selection || !arrow) return;
+
+  selection.addEventListener('click', () => {
+    const active = selection.classList.toggle('is-accent');
+    selection.setAttribute('aria-pressed', String(active));
+  });
+
+  let startX = 0;
+  let startY = 0;
+  let offsetX = 0;
+  let offsetY = 0;
+  const moveArrow = (x, y) => {
+    offsetX = Math.max(-100, Math.min(100, x));
+    offsetY = Math.max(-80, Math.min(80, y));
+    arrow.style.setProperty('--arrow-x', `${offsetX}px`);
+    arrow.style.setProperty('--arrow-y', `${offsetY}px`);
+  };
+
+  arrow.addEventListener('pointerdown', event => {
+    event.preventDefault();
+    startX = event.clientX - offsetX;
+    startY = event.clientY - offsetY;
+    arrow.setPointerCapture(event.pointerId);
+  });
+  arrow.addEventListener('pointermove', event => {
+    if (arrow.hasPointerCapture(event.pointerId)) moveArrow(event.clientX - startX, event.clientY - startY);
+  });
+  arrow.addEventListener('keydown', event => {
+    const step = event.shiftKey ? 16 : 4;
+    const delta = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[event.key];
+    if (!delta) return;
+    event.preventDefault();
+    moveArrow(offsetX + delta[0], offsetY + delta[1]);
+  });
+})();
+</script>
 </body>
 </html>
 
 
+<script>
+(()=>{const input=document.querySelector('.token-search input'),rows=[...document.querySelectorAll('.color-token')],empty=document.querySelector('.token-empty'),swatch=document.querySelector('.token-preview-swatch'),name=document.querySelector('.token-preview-name'),hex=document.querySelector('.token-preview-hex');if(!input)return;const select=row=>{rows.forEach(item=>{const active=item===row;item.classList.toggle('is-selected',active);item.setAttribute('aria-pressed',String(active))});swatch.style.backgroundColor=row.querySelector('i').style.getPropertyValue('--swatch');name.textContent=row.querySelector('span').textContent;hex.textContent=row.querySelector('code').textContent};rows.forEach(row=>row.addEventListener('click',()=>select(row)));select(rows[0]);const filter=()=>{const q=input.value.trim().toLowerCase();let count=0;rows.forEach(row=>{const show=row.dataset.token.includes(q);row.hidden=!show;if(show)count++});empty.hidden=count>0};input.addEventListener('input',filter);document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();input.focus()}})})();
+</script>

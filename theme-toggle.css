@@ -1,0 +1,19 @@
+:root{--toggle-bg:#1C1C1E;--toggle-border:#2E2E30;--toggle-icon:#A1A1AA;--toggle-icon-hover:#F5F5F5;--toggle-shadow:0 8px 24px rgba(0,0,0,.35)}
+:root[data-theme=light]{--toggle-bg:#fff;--toggle-border:#E4E4E7;--toggle-icon:#52525B;--toggle-icon-hover:#18181B;--toggle-shadow:0 8px 24px rgba(0,0,0,.08)}
+.theme-button{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid var(--toggle-border);border-radius:50%;background:var(--toggle-bg);color:var(--toggle-icon);box-shadow:var(--toggle-shadow);cursor:pointer;transition:background .3s ease,border-color .3s ease,color .3s ease,transform .15s ease}.theme-button:hover{color:var(--toggle-icon-hover);background:color-mix(in srgb,var(--toggle-bg) 92%,var(--toggle-icon) 8%)}.theme-button:active{transform:scale(.96)}.theme-button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.theme-button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:opacity .3s ease,transform .3s ease}.theme-sun{opacity:1;transform:rotate(0)}.theme-moon{position:absolute;opacity:0;transform:rotate(-90deg)}.theme-button{position:relative}:root[data-theme=dark] .theme-sun{opacity:0;transform:rotate(90deg)}:root[data-theme=dark] .theme-moon{opacity:1;transform:rotate(0)}
+@media(prefers-reduced-motion:reduce){.theme-button,.theme-button svg{transition:opacity .3s ease}}
+/* Light mode header and navigation keep the site's navy identity. */
+:root[data-theme=light]{--header-bg:#141A33;--header-text:#FAF7F2;--header-muted:#d6d9e2}
+:root[data-theme=light] .pill{background:var(--header-bg);border-color:#303953;color:var(--header-text)}
+:root[data-theme=light] .logo,:root[data-theme=light] .dnav a:hover,:root[data-theme=light] .dnav a.on,:root[data-theme=light] .circ{color:var(--header-text)}
+:root[data-theme=light] .logo-domain{color:var(--acc)}
+:root[data-theme=light] .dnav a{color:var(--header-muted)}
+:root[data-theme=light] #ov{background:#141A33;color:#FAF7F2}
+:root[data-theme=light] #ov .ov-link{color:rgba(250,247,242,.52)}:root[data-theme=light] #ov .ov-link:hover,:root[data-theme=light] #ov .ov-link:focus-visible,:root[data-theme=light] #ov .ov-link.on{color:#FAF7F2}
+:root[data-theme=light] #ov .x{color:#FAF7F2;border-color:rgba(250,247,242,.5)}
+:root[data-theme=light] .theme-button{background:#1C1C1E;border-color:#3b3d48;color:#FAF7F2;box-shadow:0 5px 15px rgba(0,0,0,.2)}
+:root[data-theme=light] .btn.calendly-outline,:root[data-theme=light] .btn.demo-trigger{border-color:#141A33;color:#141A33}
+:root[data-theme=light] .btn.calendly-outline:hover,:root[data-theme=light] .btn.demo-trigger:hover{background:#141A33;color:#FAF7F2}
+:root[data-theme=light] .lead,:root[data-theme=light] .color-stack-copy p,:root[data-theme=light] .about-prose,:root[data-theme=light] .about-skill p,:root[data-theme=light] .about-chapter p,:root[data-theme=light] .about-closing p,:root[data-theme=light] .research-card p{color:#4A5068}
+/* Override legacy homepage toggle positioning and sizing. */
+#floating-theme.theme-button{position:relative;inset:auto;z-index:auto;width:44px;height:44px;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none}
