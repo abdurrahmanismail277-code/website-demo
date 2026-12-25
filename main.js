@@ -26,12 +26,14 @@ if(overlay&&menuButton&&closeButton){
    links.forEach(link=>{const active=/about\.html(?:$|#)/.test(link.getAttribute('href')||'');link.classList.toggle('on',active);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')});
    return;
   }
-  const sections=['home','projects','contact'].map(id=>document.getElementById(id)).filter(Boolean);
+  const desktopLinks=[...document.querySelectorAll('.dnav a[href^="#"]')];
+  const sections=['home','mq','projects','contact'].map(id=>document.getElementById(id)).filter(Boolean);
   if(!sections.length)return;
   let current=sections[0];
   const marker=scrollY+innerHeight*.35;
   sections.forEach(section=>{if(section.offsetTop<=marker)current=section});
   links.forEach(link=>{const active=link.hash==='#'+current.id;link.classList.toggle('on',active);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')});
+  desktopLinks.forEach(link=>{const active=link.hash==='#'+current.id;link.classList.toggle('on',active);if(active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')});
  }
  function openMenu(){
   oldBodyOverflow=document.body.style.overflow;
