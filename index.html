@@ -286,8 +286,33 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){
    <article class="typeface-card typeface-card--inter"><div class="typeface-art" aria-hidden="true"><span>Aa</span></div><h3>Inter</h3><p>For readable body copy, labels, and interface text.</p></article>
    <article class="typeface-card typeface-card--instrument"><div class="typeface-art" aria-hidden="true"><span>Aa</span></div><h3>Instrument Serif</h3><p>For italic highlights that add a little character.</p></article>
   </div>
+  <div class="type-tester" aria-labelledby="type-tester-title">
+   <div class="type-tester-heading"><div><span class="mono">TRY THE TYPE</span><h3 id="type-tester-title">Make it yours</h3></div><p>Edit the sentence, choose a typeface, and adjust the size.</p></div>
+   <div class="type-tester-controls">
+    <fieldset class="typeface-picker"><legend>Preview font</legend>
+     <button type="button" class="typeface-choice is-active" data-font="jakarta" aria-pressed="true">Plus Jakarta Sans</button>
+     <button type="button" class="typeface-choice" data-font="inter" aria-pressed="false">Inter</button>
+     <button type="button" class="typeface-choice" data-font="instrument" aria-pressed="false">Instrument Serif</button>
+    </fieldset>
+    <div class="type-size-control"><label for="type-size">Text size <output id="type-size-value" for="type-size">64px</output></label><input id="type-size" type="range" min="16" max="120" step="1" value="64"></div>
+   </div>
+   <label class="type-specimen-label" for="type-specimen">Editable type sample</label>
+   <textarea class="type-specimen" id="type-specimen" rows="3" spellcheck="true">Good design makes the next step feel simple.</textarea>
+  </div>
  </div>
 </section>
+
+<script>
+(()=>{
+ const sample=document.getElementById('type-specimen'),size=document.getElementById('type-size'),value=document.getElementById('type-size-value');
+ const choices=[...document.querySelectorAll('.typeface-choice')];if(!sample||!size||!value)return;
+ const families={jakarta:"'Plus Jakarta Sans',sans-serif",inter:"Inter,sans-serif",instrument:"'Instrument Serif',serif"};
+ if(matchMedia('(max-width: 760px)').matches)size.value='36';
+ function setSize(){sample.style.fontSize=`${size.value}px`;value.value=`${size.value}px`;value.textContent=`${size.value}px`}
+ function setFont(choice){const key=choice.dataset.font;sample.style.fontFamily=families[key]||families.jakarta;sample.style.fontStyle=key==='instrument'?'italic':'normal';choices.forEach(button=>{const active=button===choice;button.classList.toggle('is-active',active);button.setAttribute('aria-pressed',String(active))})}
+ size.addEventListener('input',setSize);choices.forEach(button=>button.addEventListener('click',()=>setFont(button)));setSize();setFont(choices.find(button=>button.getAttribute('aria-pressed')==='true')||choices[0]);
+})();
+</script>
 
 <section class="work-section" id="projects">
  <div class="work-wrap">
