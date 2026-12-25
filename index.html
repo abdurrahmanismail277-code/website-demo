@@ -188,8 +188,10 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){
 <header><div class="pill">
  <a href="#home" class="logo" aria-label="itqan.codes, home">itqan<span class="logo-dot">.</span><span class="logo-domain">codes</span></a>
  <nav class="dnav" aria-label="Main"><a href="#mq">Services</a><a href="#projects">Projects</a><a href="about.html">About</a><a class="hire" href="#contact" data-open-contact>Hire Me</a></nav>
- <div class="right"><button class="theme-button" id="floating-theme" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42 1.42m11.3-11.3 1.42 1.42"/></svg><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5a8.5 8.5 0 1 0 12 12Z"/></svg></button><button class="circ" id="burger" aria-label="Open menu" aria-expanded="false">☰</button></div>
+ <div class="right"><button class="theme-button" id="floating-theme" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42 1.42m11.3-11.3 1.42 1.42"/></svg><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5a8.5 8.5 0 1 0 12 12Z"/></svg></button><button class="ambient-toggle" id="ambient-toggle" type="button" aria-label="Turn ambient sound on" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path class="ambient-waves" d="M16 9a5 5 0 0 1 0 6m2.5-9a9 9 0 0 1 0 12"/><path class="ambient-muted" d="m16 9 5 6m0-6-5 6"/></svg></button><button class="circ" id="burger" aria-label="Open menu" aria-expanded="false">☰</button></div>
 </div></header>
+<audio id="ambient-audio" src="assets/ambient.mp3" preload="none" loop></audio>
+<span class="ambient-status sr-only" id="ambient-status" aria-live="polite"></span>
 <div id="ov" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true" tabindex="-1">
  <button class="circ x" id="close" aria-label="Close menu">&#10005;</button>
  <div class="ov-inner">

@@ -74,3 +74,22 @@ document.addEventListener('click',event=>{
  document.documentElement.classList.add('page-leaving');
  setTimeout(()=>location.assign(destination.href),300);
 });
+
+// Optional ambient audio is controlled only by the header speaker button.
+(()=>{
+ const button=document.getElementById('ambient-toggle'),audio=document.getElementById('ambient-audio'),status=document.getElementById('ambient-status');
+ if(!button||!audio)return;
+ const targetVolume=.15,fadeDuration=650;
+ let enabled=false,fadeFrame=0,fadeToken=0;
+ function reflectState(on){button.setAttribute('aria-pressed',String(on));button.setAttribute('aria-label',on?'Turn ambient sound off':'Turn ambient sound on')}
+ function cancelFade(){if(fadeFrame)cancelAnimationFrame(fadeFrame);fadeFrame=0;fadeToken++}
+ function fadeTo(target,pauseAtEnd=false){cancelFade();const token=fadeToken,startVolume=audio.volume,startTime=performance.now();function step(now){if(token!==fadeToken)return;const progress=Math.min(1,(now-startTime)/fadeDuration);audio.volume=Math.max(0,Math.min(1,startVolume+(target-startVolume)*progress));if(progress<1){fadeFrame=requestAnimationFrame(step);return}fadeFrame=0;if(pauseAtEnd){audio.pause();audio.currentTime=0}}fadeFrame=requestAnimationFrame(step)}
+ function failed(){cancelFade();enabled=false;audio.pause();audio.volume=0;reflectState(false);if(status)status.textContent='Ambient audio could not be loaded. Add assets/ambient.mp3 to enable it.'}
+ function turnOn(){enabled=true;reflectState(true);if(status)status.textContent='Ambient sound on.';audio.volume=0;audio.play().then(()=>{if(enabled)fadeTo(targetVolume)}).catch(failed)}
+ function turnOff(){enabled=false;reflectState(false);if(status)status.textContent='Ambient sound off.';if(audio.paused)return;fadeTo(0,true)}
+ button.addEventListener('click',()=>enabled?turnOff():turnOn());
+ audio.addEventListener('error',()=>{if(enabled)failed()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&enabled){enabled=false;cancelFade();audio.volume=0;audio.pause();reflectState(false);if(status)status.textContent='Ambient sound paused while the tab is hidden.'}});
+ addEventListener('pagehide',()=>{cancelFade();audio.volume=0;audio.pause()});
+ reflectState(false);audio.volume=0;
+})();
